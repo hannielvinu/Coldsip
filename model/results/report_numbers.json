@@ -1,0 +1,341 @@
+{
+ "worked_example": {
+  "date": "02-08 01:00",
+  "city": "Mumbai",
+  "DB": 28.0,
+  "DP": 25.0,
+  "W_out_gkg": 20.08,
+  "W_room_gkg": 10.49,
+  "Qs_kW": 0.309,
+  "Ql_kW": 0.312,
+  "SHR": 0.497,
+  "water_kg_h": 0.459,
+  "Tc": 40.0,
+  "Treg": 36.0,
+  "warm": {
+   "T_abs": 27.0,
+   "aw_needed": 0.326,
+   "W_eq_reg_gkg": 12.14,
+   "regen_kg_h": 0.0,
+   "ok": false
+  },
+  "cold": {
+   "T_abs": 17.0,
+   "Te": 14.0,
+   "aw": 0.6,
+   "xi": 0.231,
+   "W_eq_abs_gkg": 7.22,
+   "W_eq_reg_gkg": 22.71,
+   "regen_kg_h": 0.617,
+   "m_sol_g_s": 1.84,
+   "Qabs_kW": 0.359,
+   "Qreg_kW": 0.377,
+   "Qcond_kW": 0.77,
+   "COP": 6.59,
+   "P_W": 114.5
+  },
+  "base_equal_comfort": {
+   "Te": 3.0,
+   "Qevap_kW": 0.858,
+   "overcool_kW": 0.237,
+   "COP": 4.27,
+   "P_W": 201.1
+  },
+  "as_sold": {
+   "Te": 7.0,
+   "RH": 61.8,
+   "COP": 4.93,
+   "P_W": 114.1
+  }
+ },
+ "sensitivity_mumbai": {
+  "eps_m": {
+   "0.5": {
+    "save_same": 26.3,
+    "save_eq": 40.4,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 0.9
+   },
+   "0.65": {
+    "save_same": 27.6,
+    "save_eq": 45.0,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   },
+   "0.8": {
+    "save_same": 25.5,
+    "save_eq": 46.5,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 3.2
+   }
+  },
+  "dh_dil_frac": {
+   "0.05": {
+    "save_same": 30.1,
+    "save_eq": 47.2,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   },
+   "0.15": {
+    "save_same": 27.6,
+    "save_eq": 45.0,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   },
+   "0.3": {
+    "save_same": 24.0,
+    "save_eq": 41.6,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   }
+  },
+  "dT_cond": {
+   "10.0": {
+    "save_same": 25.6,
+    "save_eq": 41.7,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 0.7
+   },
+   "12.0": {
+    "save_same": 27.6,
+    "save_eq": 45.0,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   },
+   "15.0": {
+    "save_same": 26.4,
+    "save_eq": 48.6,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 6.5
+   }
+  },
+  "T_reg_max": {
+   "35.0": {
+    "save_same": 24.9,
+    "save_eq": 42.8,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 1.8
+   },
+   "40.0": {
+    "save_same": 27.6,
+    "save_eq": 45.0,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   }
+  },
+  "aw_reg_shift": {
+   "-0.05": {
+    "save_same": 26.4,
+    "save_eq": 43.3,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 1.3
+   },
+   "0.0": {
+    "save_same": 27.6,
+    "save_eq": 45.0,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   },
+   "0.05": {
+    "save_same": 28.2,
+    "save_eq": 46.6,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 3.2
+   }
+  },
+  "eta_is": {
+   "0.6": {
+    "save_same": 29.5,
+    "save_eq": 46.0,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   },
+   "0.7": {
+    "save_same": 27.6,
+    "save_eq": 45.0,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   },
+   "0.8": {
+    "save_same": 25.8,
+    "save_eq": 43.9,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   }
+  },
+  "m_air_reg": {
+   "0.06": {
+    "save_same": 30.2,
+    "save_eq": 45.2,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 1.4
+   },
+   "0.1": {
+    "save_same": 27.6,
+    "save_eq": 45.0,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   },
+   "0.14": {
+    "save_same": 19.7,
+    "save_eq": 41.1,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.4
+   }
+  },
+  "K_air_mem_ratio": {
+   "0.5": {
+    "save_same": 29.0,
+    "save_eq": 45.7,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   },
+   "1.0": {
+    "save_same": 27.6,
+    "save_eq": 45.0,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   },
+   "3.0": {
+    "save_same": 22.4,
+    "save_eq": 42.0,
+    "feas": 100.0,
+    "feas_same": 100.0,
+    "feas_warm": 2.0
+   }
+  }
+ },
+ "moisture_load": {
+  "Ahmedabad": {
+   "p50_kg_h": 0.41,
+   "p99_kg_h": 0.558
+  },
+  "Chennai": {
+   "p50_kg_h": 0.418,
+   "p99_kg_h": 0.548
+  },
+  "Delhi": {
+   "p50_kg_h": 0.459,
+   "p99_kg_h": 0.582
+  },
+  "Kolkata": {
+   "p50_kg_h": 0.489,
+   "p99_kg_h": 0.597
+  },
+  "Mumbai": {
+   "p50_kg_h": 0.418,
+   "p99_kg_h": 0.548
+  }
+ },
+ "day_scenario": {
+  "Ahmedabad": {
+   "ac_hours": 4012,
+   "saving_same_state_pct": 22.7,
+   "saving_pct": 17.7,
+   "regen_feasible_pct_cold": 100.0,
+   "regen_feasible_pct_warm": 50.6,
+   "E_as_sold_kWh": 1381.7,
+   "E_coldsip_same_state_kWh": 1068.7,
+   "RH_as_sold_median": 43.6
+  },
+  "Chennai": {
+   "ac_hours": 4691,
+   "saving_same_state_pct": 20.4,
+   "saving_pct": 21.2,
+   "regen_feasible_pct_cold": 99.9,
+   "regen_feasible_pct_warm": 5.6,
+   "E_as_sold_kWh": 1397.8,
+   "E_coldsip_same_state_kWh": 1112.7,
+   "RH_as_sold_median": 46.5
+  },
+  "Delhi": {
+   "ac_hours": 3100,
+   "saving_same_state_pct": 20.2,
+   "saving_pct": 17.5,
+   "regen_feasible_pct_cold": 100.0,
+   "regen_feasible_pct_warm": 37.7,
+   "E_as_sold_kWh": 1063.7,
+   "E_coldsip_same_state_kWh": 849.1,
+   "RH_as_sold_median": 45.0
+  },
+  "Kolkata": {
+   "ac_hours": 3822,
+   "saving_same_state_pct": 15.6,
+   "saving_pct": 16.7,
+   "regen_feasible_pct_cold": 100.0,
+   "regen_feasible_pct_warm": 14.8,
+   "E_as_sold_kWh": 1121.4,
+   "E_coldsip_same_state_kWh": 946.5,
+   "RH_as_sold_median": 47.5
+  },
+  "Mumbai": {
+   "ac_hours": 4531,
+   "saving_same_state_pct": 20.9,
+   "saving_pct": 21.2,
+   "regen_feasible_pct_cold": 100.0,
+   "regen_feasible_pct_warm": 13.6,
+   "E_as_sold_kWh": 1227.4,
+   "E_coldsip_same_state_kWh": 970.4,
+   "RH_as_sold_median": 47.4
+  }
+ },
+ "sizing": {
+  "absorber": {
+   "NTU": 1.05,
+   "K": 0.0275,
+   "area_m2": 2.29,
+   "n_channels": 40,
+   "core_WxHxD_mm": [
+    180,
+    300,
+    96
+   ],
+   "core_volume_L": 5.2,
+   "air_velocity": 2.16,
+   "Re": 541,
+   "dp_Pa": 15.5,
+   "P_fan_W": 2.3,
+   "P_pump_W": 3.0
+  },
+  "regenerator": {
+   "NTU": 1.05,
+   "K": 0.0275,
+   "area_m2": 3.82,
+   "n_channels": 60,
+   "core_WxHxD_mm": [
+    270,
+    300,
+    106
+   ],
+   "core_volume_L": 8.6,
+   "air_velocity": 2.39,
+   "Re": 601,
+   "dp_Pa": 19.1,
+   "P_fan_W": 4.7,
+   "P_pump_W": 3.0
+  },
+  "P_aux_W": 13.0
+ }
+}

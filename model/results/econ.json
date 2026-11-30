@@ -1,0 +1,52 @@
+{
+ "tariff": 8.0,
+ "ef": 0.727,
+ "bom": {
+  "Microporous PP/PTFE membrane, 6.1 m2": 1500,
+  "Injection-moulded PP plates and frames (2 cores)": 1000,
+  "LiCl solution, ~1.2 L at 23 wt% (+ buffer)": 400,
+  "2 micro diaphragm pumps": 1000,
+  "Refrigerant cold plate (absorber) + hot-gas plate (re-dryer)": 1200,
+  "Polymer solution-to-solution heat exchanger": 300,
+  "Level/conductivity leak sensor, RH sensor, controller board": 500,
+  "Tank, tubing, leak tray, fittings": 400,
+  "Assembly and test": 500
+ },
+ "kit_cost": 6800,
+ "install": 1000,
+ "factory_incremental": 4500,
+ "cases": [
+  {
+   "case": "Mumbai bedroom, nights, same room state",
+   "kWh_saved": 62,
+   "rs_per_year": 494,
+   "kg_co2": 45,
+   "payback_retrofit_y": 15.8,
+   "payback_factory_y": 9.1
+  },
+  {
+   "case": "Mumbai bedroom, nights, equal comfort 26 C/50%",
+   "kWh_saved": 178,
+   "rs_per_year": 1427,
+   "kg_co2": 130,
+   "payback_retrofit_y": 5.5,
+   "payback_factory_y": 3.2
+  },
+  {
+   "case": "Mumbai living room, days, same room state",
+   "kWh_saved": 257,
+   "rs_per_year": 2056,
+   "kg_co2": 187,
+   "payback_retrofit_y": 3.8,
+   "payback_factory_y": 2.2
+  },
+  {
+   "case": "Chennai living room, days, same room state",
+   "kWh_saved": 285,
+   "rs_per_year": 2281,
+   "kg_co2": 207,
+   "payback_retrofit_y": 3.4,
+   "payback_factory_y": 2.0
+  }
+ ]
+}
