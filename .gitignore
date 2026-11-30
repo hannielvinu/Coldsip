@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+weather/
+node_modules/
+model/results/hourly_*.csv
+model/results/_tmp.csv
+.DS_Store
