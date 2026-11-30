@@ -177,7 +177,7 @@ ul{margin:0 0 1.6mm;padding-left:4mm}li{margin:0 0 0.6mm}
 <!-- ============================ PAGE 3: ARCHITECTURE ============================ -->
 <section class="page">
   <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>System architecture and schematics</span></div>
-  <h2><span class="n">3</span>System architecture &amp; schematics</h2>
+  <h2><span class="n">3</span>System Architecture &amp; Schematics</h2>
   <p class="lead">Three loops share one compressor: refrigerant (unchanged R32 cycle with two added plates), a sealed LiCl loop, and two air streams. State points ①–⑨ carry the worked-hour values from §5.</p>
   <!--SCHEMATIC-START-->
 <svg viewBox="0 0 760 500" style="width:100%;margin-top:1mm" font-family="Inter" role="img" aria-label="Coldsip process flow schematic">
@@ -340,7 +340,7 @@ ul{margin:0 0 1.6mm;padding-left:4mm}li{margin:0 0 0.6mm}
 <!-- ============================ PAGE 4: INTEGRATION + MINIATURIZATION ============================ -->
 <section class="page">
   <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>RAC integration and miniaturization</span></div>
-  <h2><span class="n">3</span>Integration with a standard split AC (continued)</h2>
+  <h2><span class="n">3</span>Miniaturization &amp; RAC Integration</h2>
   <!--INTEGRATION-START-->
 <svg viewBox="0 0 760 300" style="width:100%" font-family="Inter" role="img" aria-label="Coldsip retrofit integration, side section through the wall">
 <defs><pattern id="brick" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#eceff3"/><line x1="0" y1="0" x2="0" y2="10" stroke="#d3d8e0" stroke-width="3"/></pattern>
@@ -470,7 +470,7 @@ ul{margin:0 0 1.6mm;padding-left:4mm}li{margin:0 0 0.6mm}
 <!-- ============================ PAGE 5: MODEL ============================ -->
 <section class="page">
   <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>Thermodynamic and energy model</span></div>
-  <h2><span class="n">4</span>Thermodynamic &amp; energy model (hourly, 5 climates)</h2>
+  <h2><span class="n">4</span>Thermodynamic &amp; Energy Modeling (hourly, 5 climates)</h2>
   <p class="lead">Every equation below is implemented in <span class="mono">coldsip_model.py</span> (Annex A) under the same number. The model runs each night hour of a typical year for each city and compares three systems at the same loads.</p>
   <div class="cols">
     <div class="eq">
@@ -659,23 +659,29 @@ ul{margin:0 0 1.6mm;padding-left:4mm}li{margin:0 0 0.6mm}
     </div>
   </div>
   <h3>7.2 Iteration history: what measuring changed</h3>
-  <table>
-    <tr><th style="width:9mm">Ver.</th><th>What we found by measuring</th><th>What we changed</th><th style="width:40mm">Effect</th></tr>
-    <tr><td>v0</td><td>Screening with a fixed 15% driving-force margin: warm absorber feasible 5.7% (Mumbai)</td><td>Replaced with exchanger effectiveness (E10–E11) and measured LiCl data (E3)</td><td>Warm design: 5.7% → 2.0%; the conclusion held and got sharper</td></tr>
-    <tr><td>v1</td><td>A 10 L stored-solution tank was planned to cover infeasible hours</td><td>Adaptive absorber temperature (warmest feasible) left 0 infeasible hours</td><td>Tank removed: −10 L, −12 kg</td></tr>
-    <tr><td>v1</td><td>Auxiliary power guessed at 37 W; first core layout ran 4.3 m/s</td><td>Computed from E16–E18; widened to 40/60 channels</td><td>13 W; Mumbai saving 27.6% (was understated)</td></tr>
-    <tr><td>v2</td><td>Only an equal-comfort baseline (45%), which over-states savings against real ACs that let RH drift</td><td>Added the "as sold" baseline (E8b) and made <b>same room state</b> the headline</td><td>Headline 45% → 27–29% (more defensible)</td></tr>
-    <tr><td>v2</td><td>Heating the re-dryer with condenser exhaust air alone leaves the film near the air's wet-bulb (~28 °C)</td><td>Moved the heat source to a hot-gas plate, capped at 40 °C</td><td>Design matches E11's <i>T</i><sub>reg</sub></td></tr>
-  </table>
+  <p class="small"><b>v0→v1:</b> a fixed 15% driving-force screen gave the warm design 5.7% (Mumbai); exchanger effectiveness + measured LiCl data gave 2.0%, so the conclusion sharpened. <b>v1:</b> a planned 10 L storage tank was never needed once the absorber temperature adapts each hour, so it was removed (−10 L, −12 kg). Auxiliary power guessed at 37 W was computed from channel sizing: 13 W. <b>v2:</b> an equal-comfort-only baseline (45%) over-states savings, so we added the "as sold" baseline and made the <b>same-room-state</b> result (27–29%) the headline. Heating the re-dryer with exhaust air alone leaves the film near wet-bulb (~28 °C), so the heat source moved to a hot-gas plate capped at 40 °C.</p>
   <h3>7.3 Tricky cases</h3>
   <table>
     <tr><th style="width:36mm">Case</th><th>What could go wrong</th><th>What Coldsip does</th><th style="width:24mm">Evidence</th></tr>
     <tr><td>Monsoon night, dew point 27 °C (Kolkata)</td><td>Re-drying margin shrinks</td><td>Controller lowers the absorber to ~13.5 °C (Kolkata median)</td><td>T5, Fig. 1</td></tr>
     <tr><td>Hot afternoon, <i>T</i><sub>c</sub> &gt; 44 °C</td><td>Solution would exceed 40 °C</td><td>Hot-gas bypass caps the re-dryer at 40 °C</td><td>T7 (0 of 9,997 h)</td></tr>
     <tr><td>Cold absorber below room dew point</td><td>Condensation on the membrane?</td><td>No: the film's vapour pressure (7.2 g/kg) is below the air's (10.5 g/kg), so the film absorbs vapour instead of condensing it</td><td>E4, worked hour</td></tr>
-    <tr><td>Over-concentration</td><td>LiCl crystallises, blocks channels</td><td>Operating range 20–29% vs 44.9% saturation; conductivity guard</td><td>T8</td></tr>
     <tr><td>Membrane leak or power cut</td><td>Salt solution in a bedroom</td><td>Leak tray sensor stops pumps; films drain to a sealed tank</td><td>Design rule (§8); not yet tested in hardware</td></tr>
-    <tr><td>Dry season (SHR → 1)</td><td>Loop does nothing useful</td><td>Pumps off; AC behaves normally</td><td>T4</td></tr>
+  </table>
+  <h3>7.4 Problem-statement deliverables: where each is answered</h3>
+  <table class="tight">
+    <tr><th>Required by the problem statement</th><th>Our answer (number)</th><th style="width:16mm">Where</th></tr>
+    <tr><td>Process flow, component layout, integration schematics</td><td>3-loop schematic with 9 state points; wall-section drawing; flare + brazed connection points</td><td>§3, p.3–4</td></tr>
+    <tr><td>Mass and energy balance</td><td>Water 0.459 = 0.459 kg/h, salt and energy closed (Q<sub>cond</sub> 0.770 kW); checked every hour (T5, T6)</td><td>§5, §7</td></tr>
+    <tr><td>Moisture-removal capacity</td><td>0.46 kg/h typical, 0.60 kg/h peak (99th pct); re-dryer margin +26% to +34%</td><td>§5, §6</td></tr>
+    <tr><td>Desiccant concentration cycle</td><td>LiCl 23.1 → 21.6 wt% (worked hour); 20–29 wt% over the year vs 44.9% saturation</td><td>§5, Fig. 3</td></tr>
+    <tr><td><b>Regeneration at or below 40 °C</b></td><td><b>36–40 °C, capped by bypass; feasible in 100% of 9,997 h</b> (warm design 0.3–24%)</td><td>§5–6, T7</td></tr>
+    <tr><td>Regeneration heat requirement</td><td>0.377 kW (worked hour) = 40–51% of condenser reject heat; 0 W heater</td><td>§5, §6</td></tr>
+    <tr><td>Operating energy · projected COP improvement</td><td>114.5 W (worked hour, incl. 13 W auxiliary) · seasonal COP 4.2–4.4 → 5.7–6.1; 27–29% less electricity</td><td>§5, §6</td></tr>
+    <tr><td>Performance across temperature and humidity</td><td>5 climates × 2 use cases; 45.6 °C dry and 28.1 °C dew-point stress hours; 23-run sensitivity</td><td>§5–7</td></tr>
+    <tr><td>Corrosion, toxicity, leakage, service life, safety, stability</td><td>All-polymer wetted path; LD50 cited; 3 leak barriers; 5–7 yr cores; 10-point crystallisation margin</td><td>§8</td></tr>
+    <tr><td>Size, weight, auxiliary power · maintenance</td><td>6.1 m² membrane, 13.8 L cores, ~7.5 kg, 13 W · filter wash as today, annual service</td><td>§3.3, §8.4</td></tr>
+    <tr><td>Manufacturing cost, savings, payback, scalability</td><td>Kit ₹6,800, factory-fit ~₹4,500; payback 2.0–3.8 y in long-hour rooms; CO<sub>2</sub> per unit</td><td>§9</td></tr>
   </table>
   <div class="foot"><span>Coldsip · Round 1 proposal</span><span>8 / 10</span></div>
 </section>
@@ -683,7 +689,7 @@ ul{margin:0 0 1.6mm;padding-left:4mm}li{margin:0 0 0.6mm}
 <!-- ============================ PAGE 9: CHEMICAL & MATERIAL ============================ -->
 <section class="page">
   <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>Chemical and material selection</span></div>
-  <h2><span class="n">8</span>Chemical &amp; material selection</h2>
+  <h2><span class="n">8</span>Chemical &amp; Material Selection</h2>
   <h3 style="margin-top:0">8.1 Desiccant: why LiCl, used weak</h3>
   <table>
     <tr><th>Desiccant</th><th>Water-holding (sat. RH, 25 °C)</th><th>Corrosion</th><th>Toxicity</th><th>Fit for Coldsip</th></tr>
@@ -730,7 +736,7 @@ ul{margin:0 0 1.6mm;padding-left:4mm}li{margin:0 0 0.6mm}
 <!-- ============================ PAGE 10: COMMERCIAL + LIMITS + REFS ============================ -->
 <section class="page">
   <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>Scalability, cost, limits and references</span></div>
-  <h2><span class="n">9</span>Commercial scalability: cost, savings, payback, carbon</h2>
+  <h2><span class="n">9</span>Commercial Scalability: cost, savings, payback, carbon</h2>
   <div class="cols">
     <div>
       <table>
