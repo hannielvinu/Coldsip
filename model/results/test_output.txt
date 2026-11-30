@@ -1,0 +1,10 @@
+PASS  T1 LiCl saturated a_w vs Greenspan 0.113                  a_w=0.1186, xi=0.449
+PASS  T2 Buck psat vs IAPWS-95 (<0.3%)                          max error 0.044%
+PASS  T3 COP/Carnot in 0.40-0.80                                range 0.51-0.62
+PASS  T4 coil SHR = load SHR (dry day)                          SHR load 0.813, ADP 12.87 C
+PASS  T5 water balance holds every feasible hour                9997 hours, 0 violations
+PASS  T6 condenser = evaporator + compressor                    0 violations
+PASS  T7 regeneration <= 40 C in every hour                     0 violations
+PASS  T8 LiCl >= 10 points below saturation                     0 violations
+PASS  T9 worked hour: warm absorber fails, cold absorber works  cold T_abs=17.0 C, a_w=0.600
+9/9 passed
