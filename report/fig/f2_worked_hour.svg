@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="227.923707pt" height="146.01343pt" viewBox="0 0 227.923707 146.01343" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T15:30:24.687574</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 146.01343 
+L 227.923707 146.01343 
+L 227.923707 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.055977 123.408 
+L 224.195977 123.408 
+L 224.195977 1.44 
+L 40.055977 1.44 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 66.478918 123.408 
+L 66.478918 1.44 
+" clip-path="url(#pe3f0d207e8)" style="fill: none; stroke: #eceff3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 7.3px; font-family: 'Inter'; fill: #5b6270" transform="translate(47.050082 133.979875)">Outdoor air</text>
+      <text style="font-size: 7.3px; font-family: 'Inter'; fill: #5b6270" transform="translate(50.339644 142.81259)">(the sink)</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 132.125977 123.408 
+L 132.125977 1.44 
+" clip-path="url(#pe3f0d207e8)" style="fill: none; stroke: #eceff3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 7.3px; font-family: 'Inter'; fill: #5b6270" transform="translate(109.442367 133.979875)">Warm design</text>
+      <text style="font-size: 7.3px; font-family: 'Inter'; fill: #5b6270" transform="translate(103.415305 142.81259)">solution at 36 °C</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 197.773035 123.408 
+L 197.773035 1.44 
+" clip-path="url(#pe3f0d207e8)" style="fill: none; stroke: #eceff3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 7.3px; font-family: 'Inter'; fill: #5b6270" transform="translate(184.753371 133.979875)">Coldsip</text>
+      <text style="font-size: 7.3px; font-family: 'Inter'; fill: #5b6270" transform="translate(169.062364 142.81259)">solution at 36 °C</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <path d="M 40.055977 123.408 
+L 224.195977 123.408 
+" clip-path="url(#pe3f0d207e8)" style="fill: none; stroke: #eceff3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 8.5px; font-family: 'Inter'; text-anchor: end; fill: #5b6270" x="36.555977" y="127.525188" transform="rotate(-0 36.555977 127.525188)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <path d="M 40.055977 100.821333 
+L 224.195977 100.821333 
+" clip-path="url(#pe3f0d207e8)" style="fill: none; stroke: #eceff3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 8.5px; font-family: 'Inter'; text-anchor: end; fill: #5b6270" x="36.555977" y="104.938521" transform="rotate(-0 36.555977 104.938521)">5</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <path d="M 40.055977 78.234667 
+L 224.195977 78.234667 
+" clip-path="url(#pe3f0d207e8)" style="fill: none; stroke: #eceff3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="font-size: 8.5px; font-family: 'Inter'; text-anchor: end; fill: #5b6270" x="36.555977" y="82.351854" transform="rotate(-0 36.555977 82.351854)">10</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <path d="M 40.055977 55.648 
+L 224.195977 55.648 
+" clip-path="url(#pe3f0d207e8)" style="fill: none; stroke: #eceff3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_7">
+      <text style="font-size: 8.5px; font-family: 'Inter'; text-anchor: end; fill: #5b6270" x="36.555977" y="59.765187" transform="rotate(-0 36.555977 59.765187)">15</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15">
+      <path d="M 40.055977 33.061333 
+L 224.195977 33.061333 
+" clip-path="url(#pe3f0d207e8)" style="fill: none; stroke: #eceff3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_8">
+      <text style="font-size: 8.5px; font-family: 'Inter'; text-anchor: end; fill: #5b6270" x="36.555977" y="37.178521" transform="rotate(-0 36.555977 37.178521)">20</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_17">
+      <path d="M 40.055977 10.474667 
+L 224.195977 10.474667 
+" clip-path="url(#pe3f0d207e8)" style="fill: none; stroke: #eceff3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_9">
+      <text style="font-size: 8.5px; font-family: 'Inter'; text-anchor: end; fill: #5b6270" x="36.555977" y="14.591854" transform="rotate(-0 36.555977 14.591854)">25</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 8.5px; font-family: 'Inter'; fill: #3b4250" transform="translate(9.674375 109.784938) rotate(-90)">Water-vapour pull, g/kg</text>
+     <text style="font-size: 8.5px; font-family: 'Inter'; fill: #3b4250" transform="translate(19.959043 116.259547) rotate(-90)">(equilibrium humidity ratio)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 40.055977 123.408 
+L 40.055977 1.44 
+" style="fill: none; stroke: #c9ced6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 40.055977 123.408 
+L 224.195977 123.408 
+" style="fill: none; stroke: #c9ced6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 48.425977 123.408 
+L 84.531859 123.408 
+L 84.531859 32.699947 
+L 48.425977 32.699947 
+z
+" clip-path="url(#pe3f0d207e8)" style="fill: #9aa1ac"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 114.073035 123.408 
+L 150.178918 123.408 
+L 150.178918 68.567573 
+L 114.073035 68.567573 
+z
+" clip-path="url(#pe3f0d207e8)" style="fill: #f47230"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 179.720094 123.408 
+L 215.825977 123.408 
+L 215.825977 20.81936 
+L 179.720094 20.81936 
+z
+" clip-path="url(#pe3f0d207e8)" style="fill: #257de0"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #1d2330" x="66.478918" y="30.44128" transform="rotate(-0 66.478918 30.44128)">20.1</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #1d2330" x="132.125977" y="66.308907" transform="rotate(-0 132.125977 66.308907)">12.1</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #1d2330" x="197.773035" y="18.560693" transform="rotate(-0 197.773035 18.560693)">22.7</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Inter'; fill: #ffffff" transform="translate(120.213945 105.00014)">cannot</text>
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Inter'; fill: #ffffff" transform="translate(126.33293 113.469867)">dry</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #ffffff" x="197.773035" y="113.469867" transform="rotate(-0 197.773035 113.469867)">dries</text>
+   </g>
+   <g id="line2d_19">
+    <path d="M 40.055977 32.699947 
+L 224.195977 32.699947 
+" clip-path="url(#pe3f0d207e8)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #5b6270; stroke-width: 0.8"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe3f0d207e8">
+   <rect x="40.055977" y="1.44" width="184.14" height="121.968"/>
+  </clipPath>
+ </defs>
+</svg>
