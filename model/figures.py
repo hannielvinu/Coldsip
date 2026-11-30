@@ -10,7 +10,7 @@ import coldsip_model as M
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "report", "fig"); os.makedirs(OUT, exist_ok=True)
 FONTS = os.path.join(HERE, "..", "report", "fonts")
-for f in glob.glob(os.path.join(FONTS, "*")): fm.fontManager.addfont(f)
+for f in glob.glob(os.path.join(FONTS, "*.ttf")): fm.fontManager.addfont(f)
 plt.rcParams.update({
     "font.family": "Inter", "font.size": 8.5, "axes.titlesize": 9.5, "axes.titleweight": "bold",
     "axes.edgecolor": "#c9ced6", "axes.linewidth": 0.8, "axes.labelcolor": "#3b4250",
@@ -82,7 +82,7 @@ save(fig, "f2_worked_hour")
 
 # ---------- F3 energy per season, three ways
 cities = ["Mumbai", "Chennai", "Kolkata", "Delhi", "Ahmedabad"]
-fig, ax = plt.subplots(figsize=(4.2, 2.3))
+fig, ax = plt.subplots(figsize=(3.3, 3.3))
 x = np.arange(len(cities)); w = 0.26
 A = [summ[c]["E_base_kWh"] for c in cities]; B = [summ[c]["E_as_sold_kWh"] for c in cities]
 C = [summ[c]["E_coldsip_same_state_kWh"] for c in cities]
@@ -107,7 +107,7 @@ rows = []
 for k, d in sens.items():
     v = [x["save_same"] for x in d.values()]; rows.append((max(v) - min(v), names[k], min(v), max(v)))
 rows.sort()
-fig, ax = plt.subplots(figsize=(4.0, 2.35))
+fig, ax = plt.subplots(figsize=(3.4, 3.4))
 for i, (_, n, lo, hi) in enumerate(rows):
     ax.barh(i, hi - lo, left=lo, color=COLD, height=0.55, zorder=3)
     ax.text(lo - 0.3, i, f"{lo:.0f}", ha="right", va="center", fontsize=7, color=INK2)
