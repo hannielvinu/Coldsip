@@ -1,0 +1,36 @@
+[
+ {
+  "city": "Delhi",
+  "when": "27-05 14:00",
+  "DB": 45.6,
+  "DP": 13.3,
+  "Tc": 57.6,
+  "Treg": 40.0,
+  "T_abs": 23.0,
+  "Te": 14.796131813286948,
+  "xi": 0.255,
+  "water_kg_h": 0.165,
+  "regen_kg_h": 3.645,
+  "ok": true,
+  "P_as_sold_W": 812.7,
+  "RH_as_sold": 39.0,
+  "P_same_state_W": 668.9
+ },
+ {
+  "city": "Kolkata",
+  "when": "09-06 03:00",
+  "DB": 30.0,
+  "DP": 28.1,
+  "Tc": 42.0,
+  "Treg": 38.0,
+  "T_abs": 13.5,
+  "Te": 10.5,
+  "xi": 0.214,
+  "water_kg_h": 0.602,
+  "regen_kg_h": 0.76,
+  "ok": true,
+  "P_as_sold_W": 167.2,
+  "RH_as_sold": 62.2,
+  "P_same_state_W": 128.8
+ }
+]
