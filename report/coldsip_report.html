@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coldsip: Round 1 Technical Abstract &amp; Proposal</title>
+<style>
+@font-face{font-family:Poppins;font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
+@font-face{font-family:Poppins;font-weight:500;src:url(fonts/Poppins-Medium.ttf)}
+@font-face{font-family:Poppins;font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:Poppins;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800;src:url(fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/Inter-400.ttf)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/Inter-500.ttf)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/Inter-600.ttf)}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/Inter-700.ttf)}
+@font-face{font-family:Inter;font-weight:400;font-style:italic;src:url(fonts/Inter-400i.ttf)}
+:root{
+  --navy:#0b2545; --ink:#1d2330; --ink2:#4a5263; --ink3:#6b7383; --line:#dfe3ea; --panel:#f3f7fc; --panel2:#fbfcfe;
+  --cold:#257de0; --cold-d:#1f5fae; --warm:#f47230; --warm-d:#b4521f; --sol:#6a4ce2; --ok:#0a8a4a;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Inter,sans-serif;font-size:8.35pt;line-height:1.4;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:12mm 13mm 11mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto}
+.runhead{position:absolute;top:5.2mm;left:13mm;right:13mm;display:flex;justify-content:space-between;font-size:6.6pt;color:var(--ink3);letter-spacing:.02em}
+.runhead b{font-family:Poppins;font-weight:600;color:var(--navy)}
+.foot{position:absolute;bottom:5mm;left:13mm;right:13mm;display:flex;justify-content:space-between;font-size:6.5pt;color:var(--ink3)}
+h1,h2,h3{font-family:Poppins,sans-serif;color:var(--navy);margin:0}
+h2{font-size:12.5pt;font-weight:700;margin:0 0 2.2mm;display:flex;align-items:baseline;gap:2.2mm}
+h2 .n{font-size:9pt;font-weight:600;color:#fff;background:var(--cold);border-radius:3px;padding:0.3mm 1.6mm;position:relative;top:-0.6mm}
+h3{font-size:9.2pt;font-weight:600;margin:2.6mm 0 1mm}
+p{margin:0 0 1.6mm}
+.lead{font-size:9pt;color:var(--ink2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.c-6-4{display:grid;grid-template-columns:1.45fr 1fr;gap:5mm}
+.c-4-6{display:grid;grid-template-columns:1fr 1.35fr;gap:5mm}
+table{border-collapse:collapse;width:100%;font-size:7.4pt;line-height:1.3}
+th{font-family:Poppins;font-weight:600;font-size:7pt;color:var(--navy);text-align:left;border-bottom:1.2px solid var(--navy);padding:1.1mm 1.2mm}
+td{border-bottom:0.6px solid var(--line);padding:0.95mm 1.2mm;vertical-align:top}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+table.tight td{padding:0.55mm 1.2mm}
+tr.hl td{background:#eaf3fd}
+.tag{display:inline-block;font-size:6.4pt;font-weight:600;padding:0.2mm 1.3mm;border-radius:8px;line-height:1.5}
+.t-ok{background:#e3f5ec;color:#0a6a3a}.t-no{background:#fde9e1;color:#a2431a}.t-mid{background:#fff3d6;color:#8a5a00}
+.box{background:var(--panel);border-radius:2.2mm;padding:2.6mm 3mm;margin:1.6mm 0}
+.box.b{border-left:2.4px solid var(--cold)}
+.box.w{background:#fff5ef;border-left:2.4px solid var(--warm)}
+.box h4{font-family:Poppins;font-size:8pt;font-weight:600;color:var(--navy);margin:0 0 0.8mm}
+.eq{font-family:Inter;font-size:7.6pt;line-height:1.5}
+.eq div{display:grid;grid-template-columns:8mm 1fr;padding:0.55mm 0;border-bottom:0.5px dashed #e4e8ee}
+.eq b{color:var(--cold-d);font-weight:600}
+.eq i{font-style:italic}
+sub,sup{font-size:70%;line-height:0}
+figure{margin:0}
+figure img{width:100%;display:block}
+figcaption{font-size:6.9pt;color:var(--ink3);margin-top:0.8mm;line-height:1.3}
+figcaption b{color:var(--ink2)}
+.ref{font-size:6.6pt;color:var(--cold-d)}
+ul{margin:0 0 1.6mm;padding-left:4mm}li{margin:0 0 0.6mm}
+.small{font-size:7pt;color:var(--ink2)}
+.mono{font-family:Inter;font-variant-numeric:tabular-nums}
+/* cover */
+.cover{padding:0}
+.hero{background:linear-gradient(135deg,#06182f 0%,#0b2545 45%,#14508f 100%);color:#fff;padding:13mm 14mm 9mm;position:relative;overflow:hidden;height:118mm}
+.hero .kick{font-family:Poppins;font-weight:500;font-size:7.6pt;letter-spacing:.08em;text-transform:uppercase;color:#9cc6f5}
+.hero h1{color:#fff;font-size:44pt;font-weight:800;letter-spacing:-0.02em;line-height:1;margin:5mm 0 1.5mm}
+.hero h1 span{color:#6fb3ff}
+.hero .tagline{font-family:Poppins;font-weight:500;font-size:13pt;color:#dbe9fb;margin-bottom:3mm}
+.hero .sub{font-size:9pt;color:#c7d8ee;max-width:118mm;line-height:1.45}
+.hero .meta{position:absolute;left:14mm;bottom:16mm;font-size:7.2pt;color:#a8c2e2;display:flex;gap:6mm}
+.hero .meta b{color:#fff;font-weight:600}
+.hero svg.drop{position:absolute;right:2mm;top:8mm;width:84mm;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:-11mm 13mm 0;position:relative}
+.stat{background:#fff;border-radius:2.4mm;box-shadow:0 1.2mm 4mm rgba(11,37,69,.13);padding:3mm 3mm 2.6mm;border-top:2.4px solid var(--cold)}
+.stat.w{border-top-color:var(--warm)}
+.stats.mini .stat{box-shadow:none;background:var(--panel);padding:2.4mm 2.4mm 2mm}
+.stats.mini .v{font-size:15pt}
+.stat .v{font-family:Poppins;font-weight:700;font-size:19pt;color:var(--navy);line-height:1}
+.stat .v small{font-size:10pt;font-weight:600}
+.stat .l{font-size:7pt;color:var(--ink2);margin-top:1.2mm;line-height:1.3}
+.cover-body{padding:7mm 13mm 0;font-size:8.7pt}
+.critmap td:first-child{font-weight:600;color:var(--navy);width:46mm}
+.pill{display:inline-block;background:#eaf3fd;color:var(--cold-d);font-weight:600;font-size:6.6pt;border-radius:8px;padding:0.1mm 1.6mm;margin-right:1mm}
+.k{font-weight:600;color:var(--navy)}
+.big-insight{font-family:Poppins;font-weight:600;font-size:10.2pt;color:var(--navy);line-height:1.35}
+.big-insight em{font-style:normal;color:var(--cold-d)}
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1: COVER + ABSTRACT ============================ -->
+<section class="page cover">
+  <div class="hero">
+    <div class="kick">Techfest IIT Bombay × Voltas · The Future-Cool Challenge · Round 1 Technical Abstract &amp; Proposal</div>
+    <h1>Cold<span>sip</span></h1>
+    <div class="tagline">Cold to catch, warm to release.</div>
+    <div class="sub">A membrane liquid-desiccant add-on for standard split ACs. The salt solution is <b>chilled on the AC's own refrigerant</b> so it can soak up room moisture, then <b>re-dried at ≤ 40 °C on condenser heat</b>. We show it re-dries in every modelled AC hour of five Indian climates, where a conventional warm desiccant manages 0.3–24% of hours.</div>
+    <div class="meta"><span>Team <b>ZeroBix</b></span><span>Team ID <b>TM-67992B69851</b></span><span>Pathway <b>2 · ≤ 40 °C liquid desiccant</b></span><span>Model + data: Annex A</span></div>
+    <svg class="drop" viewBox="0 0 300 300" aria-hidden="true">
+      <defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fb3ff" stop-opacity=".55"/><stop offset="1" stop-color="#6fb3ff" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f47230" stop-opacity=".75"/><stop offset="1" stop-color="#f47230" stop-opacity=".1"/></linearGradient></defs>
+      <circle cx="150" cy="150" r="118" fill="none" stroke="#6fb3ff" stroke-opacity=".25" stroke-width="1"/>
+      <circle cx="150" cy="150" r="92" fill="none" stroke="#6fb3ff" stroke-opacity=".18" stroke-width="1"/>
+      <path d="M150 52 C150 52 96 120 96 158 a54 54 0 0 0 108 0 C204 120 150 52 150 52Z" fill="url(#gd)" stroke="#9cc6f5" stroke-width="1.4"/>
+      <path d="M58 228 q24 -14 48 0 t48 0 t48 0 t48 0" fill="none" stroke="url(#gw)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M58 246 q24 -14 48 0 t48 0 t48 0 t48 0" fill="none" stroke="url(#gw)" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <text x="150" y="168" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="26" fill="#fff">17 °C</text>
+      <text x="150" y="186" text-anchor="middle" font-family="Inter" font-size="9.5" fill="#cfe2f8">catch</text>
+      <text x="246" y="216" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="15" fill="#ffd2bb">≤ 40 °C</text>
+      <text x="246" y="230" text-anchor="middle" font-family="Inter" font-size="8.5" fill="#ffd2bb">release</text>
+    </svg>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">100<small>%</small></div><div class="l">of 9,997 modelled AC hours re-dried at ≤ 40 °C in 5 cities. A warm (27 °C) absorber: <b>0.3–24%</b></div></div>
+    <div class="stat"><div class="v">27–29<small>%</small></div><div class="l">less electricity than a normal split AC holding the <b>same room temperature and humidity</b></div></div>
+    <div class="stat w"><div class="v">39–45<small>%</small></div><div class="l">less electricity at equal comfort (26 °C, 50% RH), where a normal AC must over-cool</div></div>
+    <div class="stat"><div class="v">13<small> W</small></div><div class="l">auxiliary power (2 pumps + fan pressure drop). No heater: the AC's own reject heat re-dries</div></div>
+  </div>
+  <div class="cover-body">
+    <h3 style="margin-top:4.2mm">Abstract</h3>
+    <p>In humid Indian weather a split AC removes moisture by over-cooling its coil, which costs electricity <span class="ref">[2]</span>. Liquid desiccants could take over the moisture, but the 40 °C regeneration limit in this challenge exposes a problem we quantified with hourly weather: <b>warming outdoor air on the condenser lowers its relative humidity but not its water-vapour pressure</b>. A desiccant strong enough to dry a room at ~27 °C is too strong to give its water back to monsoon air at 36–40 °C. <b>Coldsip</b> turns this around. A thin membrane absorber is chilled to 13–18 °C by the AC's own refrigerant, so a <i>weak</i>, safe LiCl solution (20–29 wt%) can dry the room. That weak solution re-dries easily at ≤ 40 °C on the condenser's hot-gas heat. The main coil then runs dry and warm (median evaporating temperature 15 °C instead of 3–7 °C), lifting the cycle COP. An hourly model built on public data reproduces every number in this report: CoolProp R32 cycle, Hamer–Wu LiCl data, and TMYx 2011–2025 weather for Mumbai, Chennai, Kolkata, Delhi and Ahmedabad. It shows re-drying at ≤ 40 °C in 100% of AC hours, 27–29% less electricity at the same room state (16–23% in a daytime living-room case), and 9/9 conservation and property checks passing. The add-on is two membrane cores of 5.2 L and 8.6 L and needs 13 W of auxiliary power.</p>
+    <div class="box b" style="margin-top:2.4mm">
+      <div class="big-insight">The barrier to ≤ 40 °C regeneration in India is <em>not the heat source</em>; it is the <em>absorber temperature</em>. Cool the absorber, and 40 °C is enough.</div>
+    </div>
+    <h3>Where each Round 1 criterion is answered</h3>
+    <table class="critmap">
+      <tr><th>Criterion (verbatim)</th><th>Evidence in this report</th></tr>
+      <tr><td>Innovation &amp; Originality</td><td><span class="pill">§1</span> cold-absorber insight, measured on real weather (Fig. 1–2); <span class="pill">§2</span> 9 alternatives rejected with numbers</td></tr>
+      <tr><td>Technical &amp; Thermodynamic Soundness</td><td><span class="pill">§4</span> 19 equations · <span class="pill">§5</span> one real hour traced, mass + energy balance closed · <span class="pill">§7</span> 9/9 checks, sensitivity</td></tr>
+      <tr><td>Degree of Miniaturization</td><td><span class="pill">§3.3</span> exchangers sized from first principles: 2.3 m² + 3.8 m², 14 L of cores, no separate dehumidifier box</td></tr>
+      <tr><td>Low-Energy or No-Electricity Potential</td><td>Re-drying uses only reject heat (0 W heater); 13 W auxiliary; 27–45% less compressor energy <span class="pill">§6</span></td></tr>
+      <tr><td>Regeneration Feasibility (≤ 40 °C)</td><td><span class="pill">§5–6</span> ≤ 40 °C in 100% of 9,997 hours; hot-gas bypass caps at 40 °C (test T7, 0 violations)</td></tr>
+      <tr><td>Practical Retrofit &amp; RAC Integration</td><td><span class="pill">§3.2</span> flare-joint indoor module + service-centre outdoor module; factory-fit route for new Voltas models <span class="pill">§9</span></td></tr>
+      <tr><td>Technical Documentation Clarity</td><td>Schematics with numbered state points, equations, worked example, reproducible code (Annex A)</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Coldsip · Round 1 proposal · Team ZeroBix (TM-67992B69851)</span><span>1 / 10</span></div>
+</section>
+
+<!-- ============================ PAGE 2: PROBLEM + INSIGHT + SELECTION ============================ -->
+<section class="page">
+  <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>Problem, insight and technology selection</span></div>
+  <h2><span class="n">1</span>The problem, and the cause that is easy to miss</h2>
+  <div class="c-6-4">
+    <div>
+      <p><span class="k">Two bottlenecks, one mechanism.</span> A vapour-compression AC dries air only by chilling its coil below the air's dew point. On a humid night the load is half moisture. In our Mumbai bedroom model the sensible heat ratio (SHR) is 0.50 at 01:00 on 2 Aug. To hit 26 °C / 50% RH the coil must run near its frost limit (evaporating at 3 °C) and over-cools the room; RMI estimates this costs humid-climate ACs 25–35% extra energy <span class="ref">[2]</span>. Sold as-is, the AC instead lets the bedroom drift to a median 62–64% RH in Mumbai, Chennai and Kolkata (our model, §6).</p>
+      <p><span class="k">Why liquid desiccants have not fixed it.</span> Desiccants decouple moisture from temperature, but they must be re-dried (regenerated). This challenge caps regeneration at 40 °C, and that is where the usual design breaks. Heating outdoor air on the condenser raises its temperature and lowers its <i>relative</i> humidity, but its <b>water-vapour pressure stays fixed by the outdoor dew point</b> (24–27 °C during humid AC hours). A solution re-dries only if its own vapour pressure exceeds that of the air.</p>
+      <p><span class="k">The worked hour (Fig. 2).</span> A desiccant held at 27 °C must have water activity <i>a</i><sub>w</sub> = 0.326 (LiCl 33 wt%) to dry the room. At 36 °C its equilibrium humidity is only 12.1 g/kg, below the 20.1 g/kg of the outdoor air. So it would <i>absorb</i> water outdoors instead of releasing it. Across hourly weather, a 27 °C absorber can be re-dried at ≤ 40 °C in only <b>2.0% (Mumbai), 1.6% (Chennai), 0.3% (Kolkata), 10.7% (Delhi) and 24.2% (Ahmedabad)</b> of AC hours.</p>
+      <div class="box b"><h4>The Coldsip insight</h4>Chill the absorber to 13–18 °C with the AC's own refrigerant. The colder the solution, the lower its vapour pressure, so a <b>weak</b> solution (<i>a</i><sub>w</sub> = 0.60, LiCl 23 wt%) now dries the room. The same weak solution at 36 °C pulls 22.7 g/kg, above outdoor air, so it re-dries. Fig. 1 shows the switch from "almost never" to "every hour".</div>
+    </div>
+    <div>
+      <figure><img src="fig/f1_feasibility.svg" alt="Feasibility versus absorber temperature"><figcaption><b>Fig. 1.</b> Share of night AC hours (TMYx 2011–2025) in which ≤ 40 °C re-drying balances the room's moisture, for a fixed absorber temperature. Coldsip's controller picks the warmest feasible temperature each hour (median 15 °C), reaching 100%.</figcaption></figure>
+      <figure style="margin-top:2.5mm"><img src="fig/f2_worked_hour.svg" alt="Worked hour"><figcaption><b>Fig. 2.</b> Mumbai, 2 Aug 01:00 (28 °C, dew point 25 °C). Equilibrium humidity of each solution at the 36 °C re-dryer versus the outdoor air it must give water to.</figcaption></figure>
+    </div>
+  </div>
+  <h2 style="margin-top:3.2mm"><span class="n">2</span>Technology selection: 10 candidates, one survivor</h2>
+  <table>
+    <tr><th style="width:30mm">Candidate</th><th style="width:12mm">Path</th><th>Deciding check (our number or a cited fact)</th><th style="width:16mm">Verdict</th></tr>
+    <tr><td>Urea dissolution "cool pack"</td><td>1</td><td>251 kJ/kg urea, so one hour of a 1.5 TR AC needs ~76 kg: not compact</td><td><span class="tag t-no">rejected</span></td></tr>
+    <tr><td>Ammonium nitrate dissolution</td><td>1</td><td>&gt; 45% AN is licensed under India's Ammonium Nitrate Rules 2012 (PESO) <span class="ref">[20]</span>: not a home product</td><td><span class="tag t-no">rejected</span></td></tr>
+    <tr><td>Radiative sky panel on condenser</td><td>1</td><td>Needs roof area; humid skies weaken night radiation; not miniature</td><td><span class="tag t-no">rejected</span></td></tr>
+    <tr><td>Hydrogel "sweat" coating on condenser</td><td>1</td><td>Absorbs at night, but bedroom ACs run at night: wrong timing</td><td><span class="tag t-no">rejected</span></td></tr>
+    <tr><td>Solid-desiccant coated coil</td><td>3</td><td>Already commercial (Daikin DESICA, Transaera <span class="ref">[22]</span>); not the liquid path asked for</td><td><span class="tag t-no">rejected</span></td></tr>
+    <tr><td>Warm desiccant box + condenser air</td><td>2</td><td>Fails ≤ 40 °C re-drying in 98–99.7% of humid-city hours (Fig. 1)</td><td><span class="tag t-no">rejected</span></td></tr>
+    <tr><td>Vacuum-membrane regeneration</td><td>2</td><td>At 40 °C only <i>a</i><sub>w</sub> &gt; 0.65 beats a 32 °C condensing surface, too weak to dry a room</td><td><span class="tag t-no">rejected</span></td></tr>
+    <tr><td>Desiccant sprayed on coils</td><td>2</td><td>Studied <span class="ref">[14]</span>, but spray droplets carry salt into a bedroom</td><td><span class="tag t-no">rejected</span></td></tr>
+    <tr><td>Desiccant "storage tank" mode</td><td>2</td><td>Modelled: Coldsip needs it in 0 of 9,997 hours; removed (−10 L)</td><td><span class="tag t-mid">dropped</span></td></tr>
+    <tr class="hl"><td><b>Coldsip</b>: cold membrane absorber + ≤ 40 °C hot-gas re-dryer</td><td>2</td><td>100% hours feasible; 27–29% saving; sealed membranes; uses the AC's own refrigerant and reject heat</td><td><span class="tag t-ok">selected</span></td></tr>
+  </table>
+  <p class="small" style="margin-top:1.4mm"><b>Prior art, stated plainly.</b> Membrane liquid-desiccant ACs exist for commercial rooftop units (7AC/Copeland patents incl. a mini-split variant <span class="ref">[11]</span>, Blue Frontier/NREL <span class="ref">[13]</span>, Helix Earth <span class="ref">[12]</span>), and hybrid LD-vapour-compression cycles are studied <span class="ref">[14]</span>. To our knowledge none ties the absorber temperature to ≤ 40 °C feasibility with hourly Indian weather, or packages it as a sealed add-on for a residential split.</p>
+  <div class="foot"><span>Coldsip · Round 1 proposal</span><span>2 / 10</span></div>
+</section>
+
+<!-- ============================ PAGE 3: ARCHITECTURE ============================ -->
+<section class="page">
+  <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>System architecture and schematics</span></div>
+  <h2><span class="n">3</span>System architecture &amp; schematics</h2>
+  <p class="lead">Three loops share one compressor: refrigerant (unchanged R32 cycle with two added plates), a sealed LiCl loop, and two air streams. State points ①–⑨ carry the worked-hour values from §5.</p>
+  <!--SCHEMATIC-START-->
+<svg viewBox="0 0 760 500" style="width:100%;margin-top:1mm" font-family="Inter" role="img" aria-label="Coldsip process flow schematic">
+<defs>
+<marker id="aH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f47230"/></marker>
+<marker id="aC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker>
+<marker id="aS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a4ce2"/></marker>
+<marker id="aA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a93a3"/></marker>
+<pattern id="mem" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f4f9ff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b9d7f8" stroke-width="2"/></pattern>
+<pattern id="memw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff8f3"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ffcfb3" stroke-width="2"/></pattern>
+</defs>
+<rect x="6" y="22" width="360" height="474" rx="10" fill="#f3f7fc" stroke="none" stroke-width="0"/>
+<rect x="394" y="22" width="360" height="474" rx="10" fill="#fff5ef" stroke="none" stroke-width="0"/>
+<rect x="370" y="22" width="20" height="474" fill="#e6e9ef"/>
+<text x="380" y="260" transform="rotate(-90 380 260)" text-anchor="middle" font-size="8.5" fill="#6b7383" font-family="Inter">WALL · existing pipe sleeve carries all 4 lines</text>
+<text x="18" y="40" font-family="Poppins" font-size="11.5" fill="#0b2545" text-anchor="start" font-weight="600">INDOOR · bedroom held at 26 °C / 50% RH</text>
+<text x="406" y="40" font-family="Poppins" font-size="11.5" fill="#0b2545" text-anchor="start" font-weight="600">OUTDOOR · 28 °C, dew point 25 °C</text>
+<rect x="48" y="86" width="298" height="212" rx="9" fill="#fff" stroke="#c9ced6" stroke-width="1.3"/>
+<text x="58" y="290" font-family="Inter" font-size="8.5" fill="#6b7383" text-anchor="start" font-weight="400">Existing indoor unit + Coldsip intake module</text>
+<rect x="62" y="110" width="118" height="80" rx="5" fill="url(#mem)" stroke="#257de0" stroke-width="1.6"/>
+<text x="121" y="140" font-family="Poppins" font-size="11" fill="#1f5fae" text-anchor="middle" font-weight="600">ABSORBER</text>
+<text x="121" y="155" font-family="Inter" font-size="8.5" fill="#1f5fae" text-anchor="middle" font-weight="400">membrane core 2.3 m²</text>
+<text x="121" y="168" font-family="Inter" font-size="8.5" fill="#1f5fae" text-anchor="middle" font-weight="400">LiCl 23 % at 17 °C</text>
+<rect x="62" y="192" width="118" height="13" rx="3" fill="#257de0"/>
+<text x="121" y="201.5" font-family="Inter" font-size="8" fill="#fff" text-anchor="middle" font-weight="600">cold plate · R32 at 14 °C</text>
+<rect x="210" y="110" width="122" height="95" rx="5" fill="#eaf3fd" stroke="#257de0" stroke-width="1.2"/>
+<line x1="220" y1="118" x2="220" y2="197" stroke="#b9d7f8" stroke-width="1"/>
+<line x1="233" y1="118" x2="233" y2="197" stroke="#b9d7f8" stroke-width="1"/>
+<line x1="246" y1="118" x2="246" y2="197" stroke="#b9d7f8" stroke-width="1"/>
+<line x1="259" y1="118" x2="259" y2="197" stroke="#b9d7f8" stroke-width="1"/>
+<line x1="272" y1="118" x2="272" y2="197" stroke="#b9d7f8" stroke-width="1"/>
+<line x1="285" y1="118" x2="285" y2="197" stroke="#b9d7f8" stroke-width="1"/>
+<line x1="298" y1="118" x2="298" y2="197" stroke="#b9d7f8" stroke-width="1"/>
+<line x1="311" y1="118" x2="311" y2="197" stroke="#b9d7f8" stroke-width="1"/>
+<line x1="324" y1="118" x2="324" y2="197" stroke="#b9d7f8" stroke-width="1"/>
+<rect x="222" y="140" width="98" height="34" rx="4" fill="#eaf3fd"/>
+<text x="271" y="154" font-family="Poppins" font-size="10.5" fill="#1f5fae" text-anchor="middle" font-weight="600">DRY COIL</text>
+<text x="271" y="167" font-family="Inter" font-size="8.2" fill="#1f5fae" text-anchor="middle" font-weight="400">evaporator 14 °C, no drip</text>
+<circle cx="271" cy="240" r="15" fill="#fff" stroke="#8a93a3"/>
+<path d="M271 240 l10 -4 M271 240 l-4 -10 M271 240 l-6 8 M271 240 l8 7" stroke="#8a93a3" stroke-width="2"/>
+<path d="M121 58 L121 106" fill="none" stroke="#fff" stroke-width="6.4" stroke-linejoin="round"/>
+<path d="M121 58 L121 106" fill="none" stroke="#8a93a3" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aA)"/>
+<text x="129" y="66" font-family="Inter" font-size="8.8" fill="#4a5263" text-anchor="start" font-weight="400">① room air 26 °C · 10.5 g/kg</text>
+<path d="M271 58 L271 106" fill="none" stroke="#fff" stroke-width="6.4" stroke-linejoin="round"/>
+<path d="M271 58 L271 106" fill="none" stroke="#8a93a3" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aA)"/>
+<text x="279" y="66" font-family="Inter" font-size="8.8" fill="#4a5263" text-anchor="start" font-weight="400">bypass air</text>
+<path d="M182 150 L206 150" fill="none" stroke="#fff" stroke-width="6.4" stroke-linejoin="round"/>
+<path d="M182 150 L206 150" fill="none" stroke="#8a93a3" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aA)"/>
+<text x="184" y="142" font-family="Inter" font-size="9" fill="#4a5263" text-anchor="start" font-weight="400">②</text>
+<text x="150" y="222" font-family="Inter" font-size="8.8" fill="#4a5263" text-anchor="start" font-weight="400">② dried air: 8.4 g/kg</text>
+<path d="M287 240 L340 240" fill="none" stroke="#fff" stroke-width="6.4" stroke-linejoin="round"/>
+<path d="M287 240 L340 240" fill="none" stroke="#8a93a3" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aA)"/>
+<text x="292" y="232" font-family="Inter" font-size="8.8" fill="#4a5263" text-anchor="start" font-weight="400">③ supply air</text>
+<rect x="410" y="86" width="334" height="270" rx="9" fill="#fff" stroke="#c9ced6" stroke-width="1.3"/>
+<text x="420" y="102" font-family="Inter" font-size="8.5" fill="#6b7383" text-anchor="start" font-weight="400">Existing outdoor unit</text>
+<rect x="520" y="104" width="110" height="76" rx="5" fill="url(#memw)" stroke="#f47230" stroke-width="1.6"/>
+<text x="575" y="133" font-family="Poppins" font-size="11" fill="#b4521f" text-anchor="middle" font-weight="600">RE-DRYER</text>
+<text x="575" y="148" font-family="Inter" font-size="8.5" fill="#b4521f" text-anchor="middle" font-weight="400">membrane core 3.8 m²</text>
+<text x="575" y="161" font-family="Inter" font-size="8.5" fill="#b4521f" text-anchor="middle" font-weight="400">solution at 36 °C</text>
+<rect x="520" y="182" width="110" height="13" rx="3" fill="#f47230"/>
+<text x="575" y="191.5" font-family="Inter" font-size="8" fill="#fff" text-anchor="middle" font-weight="600">hot-gas plate ≤ 40 °C</text>
+<rect x="660" y="104" width="50" height="186" rx="4" fill="#fff5ef" stroke="#f47230" stroke-width="1.2"/>
+<text x="685" y="197" text-anchor="middle" transform="rotate(-90 685 197)" font-family="Inter" font-size="9" font-weight="600" fill="#b4521f">CONDENSER 40 °C</text>
+<circle cx="474" cy="240" r="27" fill="#fff" stroke="#0b2545" stroke-width="1.4"/>
+<text x="474" y="238" font-family="Inter" font-size="8.5" fill="#0b2545" text-anchor="middle" font-weight="600">compressor</text>
+<text x="474" y="250" font-family="Inter" font-size="8" fill="#0b2545" text-anchor="middle" font-weight="400">COP 6.6</text>
+<rect x="560" y="320" width="40" height="24" rx="4" fill="#fff" stroke="#8a93a3" stroke-width="1.3"/>
+<text x="580" y="336" font-family="Inter" font-size="8" fill="#6b7383" text-anchor="middle" font-weight="400">EXV</text>
+<rect x="446" y="126" width="58" height="28" rx="4" fill="#fff" stroke="#6a4ce2" stroke-width="1.3"/>
+<text x="475" y="144" font-family="Inter" font-size="8.5" fill="#6a4ce2" text-anchor="middle" font-weight="600">pump P2</text>
+<path d="M545 50 L545 100" fill="none" stroke="#fff" stroke-width="6.4" stroke-linejoin="round"/>
+<path d="M545 50 L545 100" fill="none" stroke="#8a93a3" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aA)"/>
+<text x="466" y="52" font-family="Inter" font-size="8.8" fill="#4a5263" text-anchor="start" font-weight="400">⑥ outdoor air</text>
+<text x="478" y="64" font-family="Inter" font-size="8.8" fill="#4a5263" text-anchor="start" font-weight="400">20.1 g/kg</text>
+<path d="M632 142 L656 142" fill="none" stroke="#fff" stroke-width="6.4" stroke-linejoin="round"/>
+<path d="M632 142 L656 142" fill="none" stroke="#8a93a3" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aA)"/>
+<path d="M685 100 L685 70" fill="none" stroke="#fff" stroke-width="6.4" stroke-linejoin="round"/>
+<path d="M685 100 L685 70" fill="none" stroke="#8a93a3" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aA)"/>
+<text x="678" y="82" font-family="Inter" font-size="8.8" fill="#4a5263" text-anchor="end" font-weight="400">⑦ exhaust</text>
+<text x="678" y="94" font-family="Inter" font-size="8.8" fill="#4a5263" text-anchor="end" font-weight="400">21.4 g/kg</text>
+<path d="M501 240 L510 240 L510 188 L516 188" fill="none" stroke="#fff" stroke-width="6.6" stroke-linejoin="round"/>
+<path d="M501 240 L510 240 L510 188 L516 188" fill="none" stroke="#f47230" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#aH)"/>
+<text x="424" y="206" font-family="Inter" font-size="8.8" fill="#b4521f" text-anchor="start" font-weight="400">⑧ hot gas</text>
+<path d="M632 188 L656 188" fill="none" stroke="#fff" stroke-width="6.6" stroke-linejoin="round"/>
+<path d="M632 188 L656 188" fill="none" stroke="#f47230" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#aH)"/>
+<path d="M688 292 L688 332 L604 332" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round"/>
+<path d="M688 292 L688 332 L604 332" fill="none" stroke="#f47230" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#aH)"/>
+<path d="M558 332 L40 332 L40 198 L58 198" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round"/>
+<path d="M558 332 L40 332 L40 198 L58 198" fill="none" stroke="#257de0" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#aC)"/>
+<text x="96" y="326" font-family="Inter" font-size="8.8" fill="#1f5fae" text-anchor="start" font-weight="400">⑨ two-phase R32 at 14 °C (existing thin pipe)</text>
+<path d="M182 198 L206 198" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round"/>
+<path d="M182 198 L206 198" fill="none" stroke="#257de0" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#aC)"/>
+<path d="M334 150 L356 150 L356 240 L443 240" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round"/>
+<path d="M334 150 L356 150 L356 240 L443 240" fill="none" stroke="#257de0" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#aC)"/>
+<text x="397" y="256" font-family="Inter" font-size="8.5" fill="#1f5fae" text-anchor="start" font-weight="400">suction</text>
+<path d="M60 168 L28 168 L28 412 L58 412" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M60 168 L28 168 L28 412 L58 412" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" marker-end="url(#aS)"/>
+<rect x="60" y="399" width="66" height="26" rx="4" fill="#fff" stroke="#6a4ce2" stroke-width="1.3"/>
+<text x="93" y="416" font-family="Inter" font-size="8.5" fill="#6a4ce2" text-anchor="middle" font-weight="600">pump P1</text>
+<path d="M126 412 L742 412 L742 60 L610 60 L610 100" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M126 412 L742 412 L742 60 L610 60 L610 100" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" marker-end="url(#aS)"/>
+<text x="140" y="405" font-family="Inter" font-size="8.8" fill="#6a4ce2" text-anchor="start" font-weight="400">④ weak LiCl 21.6 % to re-dryer</text>
+<path d="M518 140 L506 140" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M518 140 L506 140" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" marker-end="url(#aS)"/>
+<path d="M446 140 L436 140 L436 438 L16 438 L16 122 L58 122" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M446 140 L436 140 L436 438 L16 438 L16 122 L58 122" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" marker-end="url(#aS)"/>
+<text x="140" y="452" font-family="Inter" font-size="8.8" fill="#6a4ce2" text-anchor="start" font-weight="400">⑤ strong LiCl 23.1 % back to absorber · 1.84 g/s</text>
+<rect x="404" y="400" width="64" height="50" rx="4" fill="#fff" stroke="#6a4ce2" stroke-width="1.3"/>
+<text x="436" y="422" font-family="Inter" font-size="8" fill="#6a4ce2" text-anchor="middle" font-weight="600">solution</text>
+<text x="436" y="433" font-family="Inter" font-size="8" fill="#6a4ce2" text-anchor="middle" font-weight="400">HX ε 0.8</text>
+<rect x="36" y="464" width="300" height="22" rx="4" fill="#fff" stroke="#c9ced6" stroke-width="1.3" stroke-dasharray="3 2"/>
+<text x="186" y="479" font-family="Inter" font-size="8.2" fill="#6b7383" text-anchor="middle" font-weight="400">leak tray + conductivity sensor → pumps stop, films drain back</text>
+<line x1="480" y1="462" x2="498" y2="462" stroke="#f47230" stroke-width="2.4"/>
+<text x="503" y="465" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">refrigerant, hot</text>
+<line x1="610" y1="462" x2="628" y2="462" stroke="#257de0" stroke-width="2.4"/>
+<text x="633" y="465" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">refrigerant, cold</text>
+<line x1="480" y1="479" x2="498" y2="479" stroke="#6a4ce2" stroke-width="2.4"/>
+<text x="503" y="482" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">LiCl solution, sealed</text>
+<line x1="610" y1="479" x2="628" y2="479" stroke="#8a93a3" stroke-width="2.4"/>
+<text x="633" y="482" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">air</text>
+</svg>
+<!--SCHEMATIC-END-->
+  <table class="tight" style="margin-top:1.2mm">
+    <tr><th style="width:8mm">State</th><th>Stream</th><th class="r">Temperature</th><th class="r">Humidity / concentration / pressure</th><th class="r">Flow</th></tr>
+    <tr><td>①</td><td>Room air into absorber</td><td class="r">26.0 °C</td><td class="r">10.49 g/kg (50% RH)</td><td class="r">0.06 kg/s</td></tr>
+    <tr><td>②</td><td>Dried air leaving absorber</td><td class="r">cooled toward 17 °C</td><td class="r">8.37 g/kg</td><td class="r">0.06 kg/s</td></tr>
+    <tr><td>③</td><td>Supply air (dry coil)</td><td class="r">—</td><td class="r">removes 0.309 kW sensible + 0.312 kW latent</td><td class="r">fan modulated</td></tr>
+    <tr><td>④</td><td>Weak LiCl to re-dryer</td><td class="r">17 °C → ~32 °C after HX</td><td class="r">21.6 wt%</td><td class="r">1.97 g/s</td></tr>
+    <tr><td>⑤</td><td>Strong LiCl to absorber</td><td class="r">36 °C → ~21 °C after HX</td><td class="r">23.1 wt% (<i>a</i><sub>w</sub> 0.600)</td><td class="r">1.84 g/s</td></tr>
+    <tr><td>⑥⑦</td><td>Outdoor air in / exhaust out</td><td class="r">28.0 °C in</td><td class="r">20.08 → 21.36 g/kg</td><td class="r">0.10 kg/s</td></tr>
+    <tr><td>⑧</td><td>R32 hot gas (discharge)</td><td class="r">72.7 °C</td><td class="r">24.8 bar (condensing 40 °C)</td><td class="r">2.58 g/s</td></tr>
+    <tr><td>⑨</td><td>R32 two-phase to absorber plate, then coil</td><td class="r">14 °C</td><td class="r">12.4 bar</td><td class="r">2.58 g/s</td></tr>
+  </table>
+  <div class="cols" style="margin-top:2mm">
+    <div>
+      <h3>3.1 What each part does</h3>
+      <table>
+        <tr><th>Component</th><th>Function</th></tr>
+        <tr><td>Absorber (indoor)</td><td>Hydrophobic membrane separates room air from a thin LiCl film on a refrigerant <b>cold plate</b>, in series on the existing liquid line (same evaporating pressure as the coil)</td></tr>
+        <tr><td>Dry coil</td><td>Existing evaporator handles sensible heat only; its surface (≥ 16 °C) stays above the room dew point (14.8 °C): no condensate, less mould</td></tr>
+        <tr><td>Re-dryer (outdoor)</td><td>Membrane core in the condenser fan stream; the film is heated by a <b>hot-gas plate</b> (first pass of the condenser); a bypass valve caps the solution at 40 °C</td></tr>
+        <tr><td>Solution loop</td><td>1.84 g/s of LiCl between 23.1% and 21.6% (worked hour); two 3 W pumps; polymer solution heat exchanger recovers 80% of sensible heat; two 6 mm tubes through the existing wall sleeve</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>3.2 Operating modes and control</h3>
+      <table>
+        <tr><th>Mode</th><th>Trigger and action</th></tr>
+        <tr><td>Dry-cool (normal)</td><td>Room RH &gt; 50%: pick the <b>warmest absorber temperature</b> at which the re-dryer still balances the water (E10–E11) (compressor speed + EXV). Extends the inverter controller's existing humidity sensing and anti-over-cooling logic (as in Voltas Vertis AI <span class="ref">[21]</span>)</td></tr>
+        <tr><td>Heat cap</td><td>Solution ≥ 40 °C at re-dryer outlet → hot-gas bypass opens (≤ 40 °C, test T7), also at the 52–53 °C ambient Voltas high-ambient models are rated for</td></tr>
+        <tr><td>Dry season</td><td>Latent load ≈ 0 → pumps off; AC works as normal (dry coil)</td></tr>
+        <tr><td>Concentration guard</td><td>Conductivity → mass fraction; pumps slow if &gt; 30% (saturation is 44.9%)</td></tr>
+        <tr><td>Fault / power cut</td><td>Leak sensor or power loss → pumps stop; films drain back to a sealed 0.5 L tank by gravity</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Coldsip · Round 1 proposal</span><span>3 / 10</span></div>
+</section>
+
+<!-- ============================ PAGE 4: INTEGRATION + MINIATURIZATION ============================ -->
+<section class="page">
+  <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>RAC integration and miniaturization</span></div>
+  <h2><span class="n">3</span>Integration with a standard split AC (continued)</h2>
+  <!--INTEGRATION-START-->
+<svg viewBox="0 0 760 300" style="width:100%" font-family="Inter" role="img" aria-label="Coldsip retrofit integration, side section through the wall">
+<defs><pattern id="brick" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#eceff3"/><line x1="0" y1="0" x2="0" y2="10" stroke="#d3d8e0" stroke-width="3"/></pattern>
+<marker id="bA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a93a3"/></marker>
+<marker id="bS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a4ce2"/></marker>
+</defs>
+<text x="10" y="16" font-family="Poppins" font-size="10.5" fill="#0b2545" text-anchor="start" font-weight="600">Side section through the wall (scale ≈ 1:10)</text>
+<rect x="4" y="24" width="382" height="272" rx="8" fill="#f3f7fc" stroke="none" stroke-width="0"/>
+<rect x="422" y="24" width="334" height="272" rx="8" fill="#fff5ef" stroke="none" stroke-width="0"/>
+<rect x="386" y="24" width="36" height="272" fill="url(#brick)"/>
+<text x="404" y="290" font-family="Inter" font-size="8" fill="#6b7383" text-anchor="middle" font-weight="400">wall</text>
+<text x="14" y="40" font-family="Inter" font-size="9" fill="#6b7383" text-anchor="start" font-weight="600">ROOM</text>
+<text x="746" y="40" font-family="Inter" font-size="9" fill="#6b7383" text-anchor="end" font-weight="600">OUTSIDE</text>
+<path d="M386 96 L386 220 L300 220 Q292 220 292 210 L292 106 Q292 96 302 96 Z" fill="#fff" stroke="#8a93a3" stroke-width="1.4"/>
+<text x="339" y="166" font-family="Inter" font-size="8.5" fill="#6b7383" text-anchor="middle" font-weight="400">indoor</text>
+<text x="339" y="177" font-family="Inter" font-size="8.5" fill="#6b7383" text-anchor="middle" font-weight="400">unit</text>
+<rect x="300" y="196" width="78" height="8" rx="2" fill="#dbe8f8"/>
+<rect x="298" y="40" width="88" height="56" rx="5" fill="url(#mem)" stroke="#257de0" stroke-width="1.6"/>
+<text x="342" y="64" font-family="Inter" font-size="8.5" fill="#1f5fae" text-anchor="middle" font-weight="600">absorber</text>
+<text x="342" y="76" font-family="Inter" font-size="8.5" fill="#1f5fae" text-anchor="middle" font-weight="600">module</text>
+<path d="M342 22 L342 38" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round"/>
+<path d="M342 22 L342 38" fill="none" stroke="#8a93a3" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#aA)"/>
+<path d="M296 208 C 270 208 270 250 296 250" fill="none" stroke="#8a93a3" stroke-width="2.2" marker-end="url(#bA)"/>
+<text x="214" y="246" font-family="Inter" font-size="8.5" fill="#4a5263" text-anchor="start" font-weight="400">③ supply air</text>
+<path d="M298 52 L 268 57 L 262 57" fill="none" stroke="#9aa1ac" stroke-width="0.8"/>
+<text x="258" y="60" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="end" font-weight="400">340 × 220 × 140 mm, ~3 kg wet;</text>
+<text x="258" y="71" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="end" font-weight="400">clips onto the top grille</text>
+<path d="M298 86 L 268 93 L 262 93" fill="none" stroke="#9aa1ac" stroke-width="0.8"/>
+<text x="258" y="96" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="end" font-weight="400">cold plate joined to the thin pipe</text>
+<text x="258" y="107" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="end" font-weight="400">by 2 flare nuts (no brazing)</text>
+<path d="M292 150 L 268 129 L 262 129" fill="none" stroke="#9aa1ac" stroke-width="0.8"/>
+<text x="258" y="132" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="end" font-weight="400">existing filter stays first: dust</text>
+<text x="258" y="143" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="end" font-weight="400">never reaches the membrane</text>
+<path d="M292 200 L 268 165 L 262 165" fill="none" stroke="#9aa1ac" stroke-width="0.8"/>
+<text x="258" y="168" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="end" font-weight="400">drip tray + leak sensor under the</text>
+<text x="258" y="179" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="end" font-weight="400">module</text>
+<line x1="378" y1="204" x2="470" y2="204" stroke="#fff" stroke-width="5"/>
+<line x1="378" y1="204" x2="470" y2="204" stroke="#257de0" stroke-width="2.2"/>
+<line x1="378" y1="210" x2="470" y2="210" stroke="#fff" stroke-width="5"/>
+<line x1="378" y1="210" x2="470" y2="210" stroke="#257de0" stroke-width="2.2"/>
+<line x1="378" y1="216" x2="470" y2="216" stroke="#fff" stroke-width="5"/>
+<line x1="378" y1="216" x2="470" y2="216" stroke="#6a4ce2" stroke-width="2.2"/>
+<line x1="378" y1="222" x2="470" y2="222" stroke="#fff" stroke-width="5"/>
+<line x1="378" y1="222" x2="470" y2="222" stroke="#6a4ce2" stroke-width="2.2"/>
+<text x="404" y="240" font-family="Inter" font-size="7.5" fill="#6b7383" text-anchor="middle" font-weight="400">existing</text>
+<text x="404" y="249" font-family="Inter" font-size="7.5" fill="#6b7383" text-anchor="middle" font-weight="400">sleeve</text>
+<rect x="470" y="66" width="120" height="210" rx="6" fill="#fff" stroke="#8a93a3" stroke-width="1.4"/>
+<rect x="480" y="80" width="10" height="182" fill="#fde9e1"/>
+<text x="530" y="150" font-family="Inter" font-size="8.5" fill="#6b7383" text-anchor="middle" font-weight="400">outdoor</text>
+<text x="530" y="161" font-family="Inter" font-size="8.5" fill="#6b7383" text-anchor="middle" font-weight="400">unit</text>
+<circle cx="545" cy="200" r="22" fill="#fff" stroke="#c9ced6"/><path d="M545 200 l14 -5 M545 200 l-5 -14 M545 200 l-9 10 M545 200 l12 9" stroke="#c9ced6" stroke-width="2.4"/>
+<text x="545" y="236" font-family="Inter" font-size="7.5" fill="#6b7383" text-anchor="middle" font-weight="400">fan + compressor</text>
+<line x1="470" y1="282" x2="600" y2="282" stroke="#8a93a3" stroke-width="3"/><line x1="470" y1="282" x2="422" y2="260" stroke="#8a93a3" stroke-width="2"/>
+<rect x="590" y="108" width="60" height="136" rx="5" fill="url(#memw)" stroke="#f47230" stroke-width="1.6"/>
+<text x="620" y="170" font-family="Inter" font-size="8.5" fill="#b4521f" text-anchor="middle" font-weight="600">re-</text>
+<text x="620" y="181" font-family="Inter" font-size="8.5" fill="#b4521f" text-anchor="middle" font-weight="600">dryer</text>
+<path d="M652 176 L690 176" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round"/>
+<path d="M652 176 L690 176" fill="none" stroke="#8a93a3" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#aA)"/>
+<text x="696" y="172" font-family="Inter" font-size="8.5" fill="#4a5263" text-anchor="start" font-weight="400">⑦ moist</text>
+<text x="696" y="183" font-family="Inter" font-size="8.5" fill="#4a5263" text-anchor="start" font-weight="400">exhaust</text>
+<path d="M468 120 L 430 120" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M440 150 L468 150" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round"/>
+<path d="M440 150 L468 150" fill="none" stroke="#8a93a3" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#aA)"/>
+<text x="432" y="140" font-family="Inter" font-size="8.5" fill="#4a5263" text-anchor="start" font-weight="400">⑥</text>
+<path d="M620 108 L 664 69 L 672 69" fill="none" stroke="#9aa1ac" stroke-width="0.8"/>
+<text x="676" y="72" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">310 × 340 × 150 mm,</text>
+<text x="676" y="83" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">~4.5 kg wet</text>
+<path d="M650 220 L 664 211 L 672 211" fill="none" stroke="#9aa1ac" stroke-width="0.8"/>
+<text x="676" y="214" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">pump P2, 0.5 L</text>
+<text x="676" y="225" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">sealed tank,</text>
+<text x="676" y="236" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">solution HX</text>
+<path d="M600 130 L 664 99 L 672 99" fill="none" stroke="#9aa1ac" stroke-width="0.8"/>
+<text x="676" y="102" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">hot-gas plate: 2</text>
+<text x="676" y="113" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">brazed joints</text>
+<text x="676" y="124" font-family="Inter" font-size="8.2" fill="#4a5263" text-anchor="start" font-weight="400">(service centre)</text>
+</svg>
+<!--INTEGRATION-END-->
+  <div class="cols" style="margin-top:1.5mm">
+    <div>
+      <h3>3.3 Miniaturization: sized from first principles (E15–E18)</h3>
+      <table>
+        <tr><th>Quantity</th><th class="r" style="width:22mm">Absorber</th><th class="r" style="width:22mm">Re-dryer</th></tr>
+        <tr><td>Air flow (kg/s, m³/h)</td><td class="r">0.06 · 170</td><td class="r">0.10 · 300</td></tr>
+        <tr><td>Moisture effectiveness ε<sub>m</sub>, NTU</td><td class="r">0.65 · 1.05</td><td class="r">0.65 · 1.05</td></tr>
+        <tr><td>Overall vapour transfer K (kg m⁻² s⁻¹)</td><td class="r">0.0275</td><td class="r">0.0275</td></tr>
+        <tr><td>Membrane area</td><td class="r">2.29 m²</td><td class="r">3.82 m²</td></tr>
+        <tr><td>Air channels (2 mm gap, 4.5 mm pitch)</td><td class="r">40</td><td class="r">60</td></tr>
+        <tr><td>Core W × H × flow length (mm)</td><td class="r">180×300×96</td><td class="r">270×300×106</td></tr>
+        <tr><td>Core volume</td><td class="r">5.2 L</td><td class="r">8.6 L</td></tr>
+        <tr><td>Channel velocity · Re (laminar)</td><td class="r">2.16 m/s · 541</td><td class="r">2.39 m/s · 601</td></tr>
+        <tr><td>Δp · extra fan power (η 0.35)</td><td class="r">15.5 Pa · 2.3 W</td><td class="r">19.1 Pa · 4.7 W</td></tr>
+        <tr><td>Pump power</td><td class="r">3 W</td><td class="r">3 W</td></tr>
+        <tr><td>Module outer size (estimate)</td><td class="r">340×220×140</td><td class="r">310×340×150</td></tr>
+        <tr><td>Wet mass (estimate)</td><td class="r">~3 kg</td><td class="r">~4.5 kg</td></tr>
+      </table>
+      <p class="small" style="margin-top:1mm">Laminar fully developed flow (Nu = 7.54) is a conservative lower bound because the channels are still in the entry region. Membrane resistance is taken equal to the air-side resistance; at 3× air-side, the Mumbai saving falls from 27.6% to 22.4% (§7).</p>
+    </div>
+    <div>
+      <h3>3.4 Why it is small</h3>
+      <ul>
+        <li><b>No separate dehumidifier.</b> The absorber is a side stream (17% of intake air). It only needs to remove 0.46 kg/h, so it is a 5 L core, not a second indoor unit.</li>
+        <li><b>No heater, no new heat exchanger loop.</b> Cooling and heating come from two thin plates in the existing refrigerant circuit.</li>
+        <li><b>Weak solution, small inventory.</b> 1.84 g/s of 23% LiCl, about 1.2 L in films and tubes plus a 0.5 L drain-back tank.</li>
+        <li><b>The storage tank was removed</b> after the model showed it is never needed (−10 L).</li>
+      </ul>
+      <h3>3.5 Retrofit sequence (≈ 2 h, one technician)</h3>
+      <ol style="margin:0;padding-left:4mm">
+        <li>Recover refrigerant; braze the hot-gas plate tees on the outdoor discharge line; mount the re-dryer module on the fan-outlet guard.</li>
+        <li>Fit the absorber module on the indoor intake; join its cold plate to the thin pipe with two flare nuts.</li>
+        <li>Run the solution tubes and cable through the existing sleeve; vacuum, recharge R32 by weight, fill the sealed solution cartridge.</li>
+        <li>Commission: the controller checks for leaks, flow and the 40 °C cap.</li>
+      </ol>
+      <div class="box b" style="margin-top:2mm"><h4>Factory-fit route (Voltas new models)</h4>Both plates go into the evaporator and condenser headers on the line, and the absorber goes into the indoor chassis. Nothing is brazed in the field and the incremental cost is lower (§9).</div>
+    </div>
+  </div>
+  <div class="stats mini" style="margin:3mm 0 0;grid-template-columns:repeat(6,1fr)">
+    <div class="stat"><div class="v">6.1<small> m²</small></div><div class="l">membrane in total</div></div>
+    <div class="stat"><div class="v">13.8<small> L</small></div><div class="l">two membrane cores</div></div>
+    <div class="stat"><div class="v">~7.5<small> kg</small></div><div class="l">added wet mass (estimate)</div></div>
+    <div class="stat"><div class="v">1.7<small> L</small></div><div class="l">LiCl solution, sealed</div></div>
+    <div class="stat"><div class="v">13<small> W</small></div><div class="l">pumps + extra fan power</div></div>
+    <div class="stat w"><div class="v">0<small> W</small></div><div class="l">heater: re-drying uses reject heat</div></div>
+  </div>
+  <div class="foot"><span>Coldsip · Round 1 proposal</span><span>4 / 10</span></div>
+</section>
+
+<!-- ============================ PAGE 5: MODEL ============================ -->
+<section class="page">
+  <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>Thermodynamic and energy model</span></div>
+  <h2><span class="n">4</span>Thermodynamic &amp; energy model (hourly, 5 climates)</h2>
+  <p class="lead">Every equation below is implemented in <span class="mono">coldsip_model.py</span> (Annex A) under the same number. The model runs each night hour of a typical year for each city and compares three systems at the same loads.</p>
+  <div class="cols">
+    <div class="eq">
+      <h3 style="margin-top:0">Properties</h3>
+      <div><b>E1</b><span><i>p</i><sub>s</sub>(<i>T</i>) = 0.61121 exp[(18.678 − <i>T</i>/234.5) · <i>T</i>/(257.14 + <i>T</i>)] kPa (Buck <span class="ref">[5]</span>; within 0.044% of IAPWS-95, test T2)</span></div>
+      <div><b>E2</b><span><i>W</i> = 0.622 <i>p</i><sub>v</sub> / (<i>P</i> − <i>p</i><sub>v</sub>), &nbsp;<i>P</i> = 101.325 kPa</span></div>
+      <div><b>E3</b><span><i>a</i><sub>w</sub> = exp(−2 <i>m M</i><sub>w</sub> φ), &nbsp;ξ = <i>m M</i><sub>LiCl</sub>/(1 + <i>m M</i><sub>LiCl</sub>); φ(<i>m</i>) from Hamer &amp; Wu <span class="ref">[3]</span>. Saturated: <i>a</i><sub>w</sub> = 0.119 vs Greenspan 0.113 <span class="ref">[4]</span> (T1)</span></div>
+      <div><b>E4</b><span><i>W</i><sub>eq</sub>(<i>T</i>, ξ) = <i>W</i>(<i>a</i><sub>w</sub>(ξ) · <i>p</i><sub>s</sub>(<i>T</i>)): the humidity a solution "pulls" toward</span></div>
+      <div><b>E5</b><span>COP = (<i>h</i><sub>1</sub> − <i>h</i><sub>3</sub>)/(<i>h</i><sub>2</sub> − <i>h</i><sub>1</sub>), <i>h</i><sub>2</sub> = <i>h</i><sub>1</sub> + (<i>h</i><sub>2s</sub> − <i>h</i><sub>1</sub>)/η<sub>is</sub>; R32 via CoolProp <span class="ref">[6]</span>, 5 K superheat, 5 K subcool, η<sub>is</sub> = 0.70</span></div>
+      <h3>Loads (reference bedroom, 14 m², 22:00–06:00)</h3>
+      <div><b>E6</b><span><i>Q</i><sub>s</sub> = UA(<i>T</i><sub>o</sub> − <i>T</i><sub>r</sub>) + <i>Q</i><sub>int,s</sub> + ṁ<sub>inf</sub><i>c</i><sub>p</sub>(<i>T</i><sub>o</sub> − <i>T</i><sub>r</sub>); UA = 45 W/K, <i>Q</i><sub>int,s</sub> = 200 W</span></div>
+      <div><b>E7</b><span><i>Q</i><sub>l</sub> = ṁ<sub>inf</sub>(<i>W</i><sub>o</sub> − <i>W</i><sub>r</sub>)<i>h</i><sub>fg</sub> + <i>Q</i><sub>int,l</sub>; 0.7 ACH, 2 occupants × 45 W</span></div>
+      <h3>Baselines</h3>
+      <div><b>E8</b><span>Equal comfort (26 °C/50%): apparatus dew point from SHR<sub>coil</sub>(ADP) = <i>c</i><sub>p</sub>(<i>T</i><sub>r</sub> − ADP) / [<i>c</i><sub>p</sub>(<i>T</i><sub>r</sub> − ADP) + <i>h</i><sub>fg</sub>(<i>W</i><sub>r</sub> − <i>W</i><sub>s</sub>(ADP))] = <i>Q</i><sub>s</sub>/(<i>Q</i><sub>s</sub> + <i>Q</i><sub>l</sub>). If ADP &lt; <i>T</i><sub>e,min</sub> + 3 K (<i>T</i><sub>e,min</sub> = 3 °C): <i>Q</i><sub>coil</sub> = <i>Q</i><sub>l</sub>/(1 − SHR<sub>coil</sub>), the excess is over-cooling</span></div>
+      <div><b>E8b</b><span>As sold: <i>T</i><sub>e</sub> = 7 °C fixed; room RH floats until SHR<sub>coil</sub> = SHR<sub>load</sub>(RH)</span></div>
+    </div>
+    <div class="eq">
+      <h3 style="margin-top:0">Coldsip desiccant loop</h3>
+      <div><b>E9</b><span>ṁ<sub>w</sub> = <i>Q</i><sub>l</sub>/<i>h</i><sub>fg</sub>; &nbsp;<i>W</i><sub>abs,out</sub> = <i>W</i><sub>r</sub> − ṁ<sub>w</sub>/ṁ<sub>a,abs</sub></span></div>
+      <div><b>E10</b><span>ε<sub>m</sub> = (<i>W</i><sub>r</sub> − <i>W</i><sub>abs,out</sub>)/(<i>W</i><sub>r</sub> − <i>W</i><sub>eq</sub>(<i>T</i><sub>abs</sub>, ξ<sub>s</sub>)) → required <i>a</i><sub>w</sub>(ξ<sub>s</sub>)</span></div>
+      <div><b>E11</b><span><b>Feasibility:</b> ṁ<sub>a,reg</sub> ε<sub>m</sub> [<i>W</i><sub>eq</sub>(<i>T</i><sub>reg</sub>, ξ<sub>s</sub>) − <i>W</i><sub>o</sub>] ≥ ṁ<sub>w</sub>, &nbsp;<i>T</i><sub>reg</sub> = min(40 °C, <i>T</i><sub>c</sub> − 4 K), <i>T</i><sub>c</sub> = <i>T</i><sub>o</sub> + 12 K</span></div>
+      <div><b>E12</b><span><i>Q</i><sub>abs</sub> = ṁ<sub>w</sub><i>h</i><sub>fg</sub>(1 + <i>f</i><sub>dil</sub>), <i>f</i><sub>dil</sub> = 0.15 (conservative dilution-heat penalty)</span></div>
+      <div><b>E13</b><span>ṁ<sub>sol</sub> = ṁ<sub>w</sub> ξ<sub>w</sub>/(ξ<sub>s</sub> − ξ<sub>w</sub>), swing ξ<sub>s</sub> − ξ<sub>w</sub> = 1.5 points (salt mass balance)</span></div>
+      <div><b>E14</b><span><i>Q</i><sub>reg</sub> = ṁ<sub>w</sub><i>h</i><sub>fg</sub>(1 + <i>f</i><sub>dil</sub>) + ṁ<sub>sol</sub><i>c</i><sub>p,sol</sub>(<i>T</i><sub>reg</sub> − <i>T</i><sub>abs</sub>)(1 − ε<sub>SHX</sub>) ≤ <i>Q</i><sub>cond</sub></span></div>
+      <h3>Exchanger sizing</h3>
+      <div><b>E15</b><span>NTU = −ln(1 − ε<sub>m</sub>) (solution heat capacity far exceeds the air's)</span></div>
+      <div><b>E16</b><span><i>h</i> = Nu·<i>k</i>/<i>D</i><sub>h</sub> (Nu = 7.54), <i>h</i><sub>m</sub> = <i>h</i>/(<i>c</i><sub>p</sub> Le<sup>2/3</sup>), <i>K</i> = <i>h</i><sub>m</sub>/(1 + <i>r</i><sub>mem</sub>)</span></div>
+      <div><b>E17</b><span><i>A</i> = NTU · ṁ<sub>a</sub>/<i>K</i></span></div>
+      <div><b>E18</b><span>Δ<i>p</i> = (96/Re)(<i>L</i>/<i>D</i><sub>h</sub>)ρ<i>v</i>²/2 + 1.5ρ<i>v</i>²/2; &nbsp;<i>P</i><sub>fan</sub> = <i>V̇</i>Δ<i>p</i>/η<sub>fan</sub></span></div>
+      <h3>System energy</h3>
+      <div><b>E19</b><span><i>P</i> = (<i>Q</i><sub>s</sub> + <i>Q</i><sub>abs</sub>)/COP(<i>T</i><sub>e</sub>, <i>T</i><sub>c</sub>) + <i>P</i><sub>aux</sub>, &nbsp;<i>T</i><sub>e</sub> = min(<i>T</i><sub>e,coil</sub>, <i>T</i><sub>abs</sub> − 3 K): one suction pressure</span></div>
+      <div><b>Rule</b><span>Each hour, the controller picks the <b>warmest</b> <i>T</i><sub>abs</sub> (0.5 K grid) that satisfies E10–E11</span></div>
+    </div>
+  </div>
+  <h3>Inputs and assumptions</h3>
+  <table>
+    <tr><th>Item</th><th>Value</th><th>Source / reason</th></tr>
+    <tr><td>Weather</td><td>TMYx 2011–2025 hourly, 5 stations</td><td>climate.onebuilding.org <span class="ref">[7]</span>; AC on 22:00–06:00 when outdoor DB ≥ 26 °C or dew point ≥ 20 °C (9,997 h)</td></tr>
+    <tr><td>Desiccant data</td><td>LiCl osmotic coefficients at 25 °C, 0.1–19.2 mol/kg</td><td>Hamer &amp; Wu, J. Phys. Chem. Ref. Data 1972 <span class="ref">[3]</span>; temperature dependence of <i>a</i><sub>w</sub> is weak <span class="ref">[8]</span> (±5% swept in §7)</td></tr>
+    <tr><td>Membrane effectiveness</td><td>ε<sub>m</sub> = 0.65 (swept 0.50–0.80)</td><td>Parallel-plate membrane LD modules report latent effectiveness ≈ 0.55 <span class="ref">[9]</span>; NTU &gt; 2 adds little <span class="ref">[10]</span></td></tr>
+    <tr><td>Cycle</td><td>R32, <i>T</i><sub>c</sub> = <i>T</i><sub>o</sub> + 12 K, refrigerant-to-surface 3 K</td><td>Same compressor model for all three systems, so savings reflect temperatures, not hardware</td></tr>
+    <tr><td>Daytime case</td><td>09:00–21:00, 400 W solar 09–17 h, 3 occupants</td><td>Living-room sensitivity case (§6)</td></tr>
+  </table>
+  <h3>How the model runs</h3>
+<svg viewBox="0 16 760 70" style="width:100%;margin-top:1mm" role="img" aria-label="Model flow"><defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a93a3"/></marker></defs><rect x="6" y="22" width="112" height="58" rx="7" fill="#eaf3fd" stroke="#257de0" stroke-width="1.2"/><text x="62" y="42" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="10" fill="#0b2545">1 · Weather hour</text><text x="62" y="56" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#4a5263">TMYx dry-bulb +</text><text x="62" y="67" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#4a5263">dew point, 9,997 h</text><path d="M120 51 L130 51" stroke="#8a93a3" stroke-width="2" marker-end="url(#fa)"/><rect x="132" y="22" width="112" height="58" rx="7" fill="#eaf3fd" stroke="#257de0" stroke-width="1.2"/><text x="188" y="42" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="10" fill="#0b2545">2 · Room loads</text><text x="188" y="56" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#4a5263">E6–E7: sensible,</text><text x="188" y="67" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#4a5263">latent, SHR</text><path d="M246 51 L256 51" stroke="#8a93a3" stroke-width="2" marker-end="url(#fa)"/><rect x="258" y="22" width="112" height="58" rx="7" fill="#eaf3fd" stroke="#257de0" stroke-width="1.2"/><text x="314" y="42" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="10" fill="#0b2545">3 · Normal AC</text><text x="314" y="56" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#4a5263">E8 equal comfort and</text><text x="314" y="67" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#4a5263">E8b as sold</text><path d="M372 51 L382 51" stroke="#8a93a3" stroke-width="2" marker-end="url(#fa)"/><rect x="384" y="22" width="112" height="58" rx="7" fill="#0b2545" stroke="#0b2545" stroke-width="1.2"/><text x="440" y="42" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="10" fill="#fff">4 · Coldsip search</text><text x="440" y="56" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#cfe2f8">warmest T_abs passing</text><text x="440" y="67" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#cfe2f8">E10–E11, ≤ 40 °C</text><path d="M498 51 L508 51" stroke="#8a93a3" stroke-width="2" marker-end="url(#fa)"/><rect x="510" y="22" width="112" height="58" rx="7" fill="#eaf3fd" stroke="#257de0" stroke-width="1.2"/><text x="566" y="42" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="10" fill="#0b2545">5 · Energy</text><text x="566" y="56" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#4a5263">E5, E12–E14, E19: COP,</text><text x="566" y="67" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#4a5263">kWh, heat</text><path d="M624 51 L634 51" stroke="#8a93a3" stroke-width="2" marker-end="url(#fa)"/><rect x="636" y="22" width="112" height="58" rx="7" fill="#eaf3fd" stroke="#257de0" stroke-width="1.2"/><text x="692" y="42" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="10" fill="#0b2545">6 · Checks</text><text x="692" y="56" text-anchor="middle" font-family="Inter" font-size="8.3" fill="#4a5263">T1–T9 on every hour</text></svg>
+  <div class="cols3" style="margin-top:2mm">
+    <div class="box"><h4>Comparison A · same room state</h4>Coldsip holds the room exactly where a normal AC "as sold" drifts (26 °C, 57–64% RH). <b>Pure efficiency; our headline (27–29%).</b></div>
+    <div class="box"><h4>Comparison B · equal comfort</h4>Both systems must hold 26 °C / 50% RH. The normal AC is forced to its 3 °C frost limit and over-cools (39–45%).</div>
+    <div class="box"><h4>Comparison C · same energy</h4>Coldsip at 50% RH versus the normal AC at its drifted RH. Close to energy-neutral in humid cities (−2% to +6%), with a much drier room.</div>
+  </div>
+  <div class="foot"><span>Coldsip · Round 1 proposal</span><span>5 / 10</span></div>
+</section>
+
+<!-- ============================ PAGE 6: WORKED EXAMPLE ============================ -->
+<section class="page">
+  <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>Mass and energy balance: one real hour</span></div>
+  <h2><span class="n">5</span>Worked example: Mumbai, 2 August, 01:00</h2>
+  <p class="lead">Outdoor 28.0 °C, dew point 25.0 °C (<i>W</i><sub>o</sub> = 20.08 g/kg). Room held at 26 °C / 50% (<i>W</i><sub>r</sub> = 10.49 g/kg). Every number below comes from the model's printout for this hour (<span class="mono">results/report_numbers.json</span>).</p>
+  <div class="c-6-4">
+    <div>
+      <table>
+        <tr><th>Step</th><th>Equation</th><th class="r">Value</th></tr>
+        <tr><td>Sensible load</td><td>E6</td><td class="r">0.309 kW</td></tr>
+        <tr><td>Latent load · SHR</td><td>E7</td><td class="r">0.312 kW · 0.497</td></tr>
+        <tr><td>Water to remove</td><td>E9</td><td class="r">0.459 kg/h</td></tr>
+        <tr><td colspan="3" style="background:#fff5ef;font-weight:600;color:#b4521f">Warm absorber (27 °C): the usual design</td></tr>
+        <tr><td>Required solution</td><td>E10</td><td class="r"><i>a</i><sub>w</sub> 0.326 · LiCl 33.0%</td></tr>
+        <tr><td>Its pull at the 36 °C re-dryer</td><td>E4</td><td class="r">12.14 g/kg &lt; 20.08</td></tr>
+        <tr><td>Water it can release</td><td>E11</td><td class="r"><b>0 kg/h → infeasible</b></td></tr>
+        <tr><td colspan="3" style="background:#eaf3fd;font-weight:600;color:#1f5fae">Coldsip (controller picks 17 °C absorber)</td></tr>
+        <tr><td>Required solution</td><td>E10</td><td class="r"><i>a</i><sub>w</sub> 0.600 · LiCl 23.1%</td></tr>
+        <tr><td>Absorber pull · air out ②</td><td>E4, E9</td><td class="r">7.22 → 8.37 g/kg</td></tr>
+        <tr><td>Check ε<sub>m</sub> = (10.49 − 8.37)/(10.49 − 7.22)</td><td>E10</td><td class="r">0.65 ✓</td></tr>
+        <tr><td>Pull at 36 °C re-dryer</td><td>E4</td><td class="r">22.71 g/kg &gt; 20.08</td></tr>
+        <tr><td>Water it can release</td><td>E11</td><td class="r"><b>0.617 kg/h ≥ 0.459 (+34%)</b></td></tr>
+        <tr><td>Exhaust humidity ⑦</td><td>mass bal.</td><td class="r">20.08 → 21.36 g/kg</td></tr>
+        <tr><td>Solution flow · swing</td><td>E13</td><td class="r">1.84 g/s · 23.1 → 21.6%</td></tr>
+        <tr><td>Absorption heat to refrigerant</td><td>E12</td><td class="r">0.359 kW</td></tr>
+        <tr><td>Evaporator duty <i>Q</i><sub>s</sub> + <i>Q</i><sub>abs</sub></td><td>E19</td><td class="r">0.668 kW</td></tr>
+        <tr><td>COP at <i>T</i><sub>e</sub> 14 °C, <i>T</i><sub>c</sub> 40 °C</td><td>E5</td><td class="r">6.59</td></tr>
+        <tr><td>Compressor + 13 W auxiliary</td><td>E19</td><td class="r">101.4 + 13.0 = <b>114.5 W</b></td></tr>
+        <tr><td>Condenser heat · re-drying heat</td><td>E14</td><td class="r">0.770 · 0.377 kW (49%)</td></tr>
+        <tr><td colspan="3" style="background:#f3f5f8;font-weight:600;color:#4a5263">Baselines in the same hour</td></tr>
+        <tr><td>Normal AC at 26 °C / 50%</td><td>E8</td><td class="r"><i>T</i><sub>e</sub> 3 °C, COP 4.27, 0.237 kW over-cooling, <b>201.1 W</b></td></tr>
+        <tr><td>Normal AC as sold</td><td>E8b</td><td class="r"><i>T</i><sub>e</sub> 7 °C, COP 4.93, room drifts to <b>61.8% RH</b>, 114.1 W</td></tr>
+      </table>
+    </div>
+    <div>
+      <figure><img src="fig/f5_cycle.svg" alt="Cycle on vapour-pressure chart"><figcaption><b>Fig. 3.</b> Solution cycle on a vapour-pressure chart (lines of constant LiCl wt%, from E3–E4). The Coldsip solution (23%) sits below room air at 17 °C (absorbs) and above outdoor air at 36 °C (releases). The warm design's solution (33%) stays below outdoor air even at 36 °C.</figcaption></figure>
+      <div class="box" style="margin-top:2.4mm">
+        <h4>Balances closed for this hour</h4>
+        <ul style="margin:0">
+          <li><b>Water:</b> absorbed 0.459 kg/h = released 0.459 kg/h; capacity 0.617 kg/h (test T5).</li>
+          <li><b>Salt:</b> 1.84 g/s × 23.1% = (1.84 + 0.13) g/s × 21.6% (E13).</li>
+          <li><b>Energy:</b> <i>Q</i><sub>cond</sub> = 0.668 + 0.101 = 0.770 kW (T6). Re-drying takes 0.377 kW of it at ≤ 40 °C, so <b>no heater is needed</b>.</li>
+        </ul>
+      </div>
+      <div class="box b">
+        <h4>What the hour means</h4>
+        For the same 114 W as a normal AC, Coldsip holds the bedroom at <b>50% RH instead of 61.8%</b>. To get that comfort a normal AC needs <b>201 W (+76%)</b>. Fig. 3's vertical gap is the physical margin that makes ≤ 40 °C enough.
+      </div>
+    </div>
+  </div>
+  <h3>Two stress hours (same equations, <span class="mono">extra_hours.py</span>)</h3>
+  <table>
+    <tr><th>Hour</th><th class="r">Outdoor</th><th class="r">Condensing</th><th class="r">Re-dryer</th><th class="r">Absorber · LiCl</th><th class="r">Water need / capacity</th><th class="r">Normal AC → Coldsip, same state</th></tr>
+    <tr><td><b>Hottest:</b> Delhi living room, 27 May 14:00</td><td class="r">45.6 °C, dp 13.3 °C</td><td class="r">57.6 °C</td><td class="r"><b>capped 40.0 °C</b></td><td class="r">23.0 °C · 25.5%</td><td class="r">0.17 / 3.65 kg/h</td><td class="r">813 → 669 W (−18%)</td></tr>
+    <tr><td><b>Most humid:</b> Kolkata bedroom, 9 Jun 03:00</td><td class="r">30.0 °C, dp 28.1 °C</td><td class="r">42.0 °C</td><td class="r">38.0 °C</td><td class="r">13.5 °C · 21.4%</td><td class="r">0.60 / 0.76 kg/h</td><td class="r">167 → 129 W (−23%)</td></tr>
+  </table>
+  <p class="small" style="margin-top:1mm">At 45.6 °C outdoors the condenser runs at 57.6 °C, so the bypass holds the solution at exactly 40 °C and dry air re-dries it with 22× spare capacity. At a 28.1 °C dew point, the wettest night in the Kolkata file, the controller drops the absorber to 13.5 °C and keeps a 26% margin.</p>
+  <div class="foot"><span>Coldsip · Round 1 proposal</span><span>6 / 10</span></div>
+</section>
+
+<!-- ============================ PAGE 7: RESULTS ============================ -->
+<section class="page">
+  <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>Performance across Indian climates</span></div>
+  <h2><span class="n">6</span>Results: five climates, every night hour of a typical year</h2>
+  <div class="c-4-6">
+    <figure><img src="fig/f3_energy.svg" alt="Energy by city"><figcaption><b>Fig. 4.</b> Night-season electricity for the reference bedroom. The blue label is the saving against a normal AC holding the same room state.</figcaption></figure>
+    <div>
+      <table>
+        <tr><th>Night bedroom</th><th class="r">Mumbai</th><th class="r">Chennai</th><th class="r">Kolkata</th><th class="r">Delhi</th><th class="r">Ahmedabad</th></tr>
+        <tr><td>AC hours / year</td><td class="r">2,247</td><td class="r">2,762</td><td class="r">1,974</td><td class="r">1,361</td><td class="r">1,653</td></tr>
+        <tr><td>≤ 40 °C re-dry feasible, warm 27 °C absorber</td><td class="r">2.0%</td><td class="r">1.6%</td><td class="r">0.3%</td><td class="r">10.7%</td><td class="r">24.2%</td></tr>
+        <tr class="hl"><td><b>≤ 40 °C re-dry feasible, Coldsip</b></td><td class="r"><b>100%</b></td><td class="r"><b>100%</b></td><td class="r"><b>100%</b></td><td class="r"><b>100%</b></td><td class="r"><b>100%</b></td></tr>
+        <tr><td>Median evaporating temp: Coldsip (normal: 7 / 3 °C)</td><td class="r">15.0</td><td class="r">15.0</td><td class="r">13.5</td><td class="r">15.0</td><td class="r">17.5</td></tr>
+        <tr><td>LiCl range (5–95th pct, wt%)</td><td class="r">21–27</td><td class="r">21–27</td><td class="r">20–26</td><td class="r">20–28</td><td class="r">21–29</td></tr>
+        <tr><td>Room RH, normal AC as sold (median)</td><td class="r">61.8%</td><td class="r">63.1%</td><td class="r">63.6%</td><td class="r">59.4%</td><td class="r">56.8%</td></tr>
+        <tr class="hl"><td><b>Saving, same room state</b></td><td class="r"><b>27.6%</b></td><td class="r"><b>26.8%</b></td><td class="r"><b>26.6%</b></td><td class="r"><b>27.7%</b></td><td class="r"><b>29.0%</b></td></tr>
+        <tr><td>Saving, equal comfort 26 °C / 50%</td><td class="r">45.0%</td><td class="r">45.4%</td><td class="r">43.4%</td><td class="r">39.8%</td><td class="r">38.5%</td></tr>
+        <tr><td>Coldsip at 50% vs normal AC at its drifted RH</td><td class="r">−2.3%</td><td class="r">+0.4%</td><td class="r">+5.8%</td><td class="r">−7.9%</td><td class="r">−15.2%</td></tr>
+        <tr><td>Water moved outdoors (kg / season)</td><td class="r">919</td><td class="r">1,141</td><td class="r">908</td><td class="r">574</td><td class="r">589</td></tr>
+        <tr><td>Re-drying heat / condenser heat</td><td class="r">49%</td><td class="r">50%</td><td class="r">51%</td><td class="r">44%</td><td class="r">40%</td></tr>
+      </table>
+      <p class="small" style="margin-top:1mm">Negative = Coldsip uses less. In Kolkata a drier room (50% vs 63.6% RH) costs 5.8% more energy than letting the room stay humid. This is stated, not hidden.</p>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:2mm">
+    <div>
+      <h3>6.1 Daytime living-room case (09:00–21:00, solar gain)</h3>
+      <table>
+        <tr><th>City</th><th class="r">AC h</th><th class="r">Feasible</th><th class="r">Warm design</th><th class="r">Saving, same state</th></tr>
+        <tr><td>Mumbai</td><td class="r">4,531</td><td class="r">100%</td><td class="r">13.6%</td><td class="r"><b>20.9%</b></td></tr>
+        <tr><td>Chennai</td><td class="r">4,691</td><td class="r">99.9%</td><td class="r">5.6%</td><td class="r"><b>20.4%</b></td></tr>
+        <tr><td>Kolkata</td><td class="r">3,822</td><td class="r">100%</td><td class="r">14.8%</td><td class="r"><b>15.6%</b></td></tr>
+        <tr><td>Delhi</td><td class="r">3,100</td><td class="r">100%</td><td class="r">37.7%</td><td class="r"><b>20.2%</b></td></tr>
+        <tr><td>Ahmedabad</td><td class="r">4,012</td><td class="r">100%</td><td class="r">50.6%</td><td class="r"><b>22.7%</b></td></tr>
+      </table>
+      <p class="small" style="margin-top:1mm">Daytime savings are smaller because sensible load dominates (higher SHR), but the hours are longer, so the absolute kWh saved is larger (§9).</p>
+    </div>
+    <div>
+      <h3>6.2 Reading the results</h3>
+      <ul>
+        <li><b>Regeneration feasibility is the headline.</b> It is 100% for Coldsip in every city and both use cases, and ≤ 24% for the warm design at night.</li>
+        <li><b>Where the saving comes from:</b> the evaporator runs at 13.5–17.5 °C instead of 3–7 °C. The mean seasonal COP rises from 4.2–4.4 to 5.7–6.1 even after the 15% dilution-heat penalty and 13 W of auxiliaries.</li>
+        <li><b>Re-drying heat is free and plentiful:</b> it is 40–51% of the heat the condenser rejects anyway, at ≤ 40 °C. It also turns part of the condenser into an "evaporative" section, a benefit we do not credit.</li>
+        <li><b>The bedroom gets drier:</b> 50% instead of 57–64% RH. RMI reports this humidity gap as the over-cooling penalty in humid climates <span class="ref">[2]</span>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Coldsip · Round 1 proposal</span><span>7 / 10</span></div>
+</section>
+
+<!-- ============================ PAGE 8: VALIDATION ============================ -->
+<section class="page">
+  <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>Validation, sensitivity, iteration and tricky cases</span></div>
+  <h2><span class="n">7</span>Validation, sensitivity and what we changed</h2>
+  <div class="c-4-6">
+    <div>
+      <figure><img src="fig/f4_tornado.svg" alt="Sensitivity"><figcaption><b>Fig. 5.</b> One-at-a-time sensitivity, Mumbai nights. Saving stays between 19.7% and 30.2%. <b>Re-drying stayed 100% feasible in all 23 runs.</b></figcaption></figure>
+    </div>
+    <div>
+      <h3 style="margin-top:0">7.1 Automated checks (<span class="mono">test_model.py</span>): 9/9 pass</h3>
+      <table>
+        <tr><th>#</th><th>Check</th><th>Result</th></tr>
+        <tr><td>T1</td><td>Saturated LiCl reproduces the Greenspan fixed point (RH 11.3%)</td><td>0.119, ξ<sub>sat</sub> 44.9% <span class="tag t-ok">pass</span></td></tr>
+        <tr><td>T2</td><td>Buck vapour pressure vs IAPWS-95, 5–50 °C</td><td>max 0.044% <span class="tag t-ok">pass</span></td></tr>
+        <tr><td>T3</td><td>COP below Carnot; COP/COP<sub>Carnot</sub> realistic</td><td>0.51–0.62 <span class="tag t-ok">pass</span></td></tr>
+        <tr><td>T4</td><td>Baseline coil SHR equals load SHR (dry day)</td><td>closes <span class="tag t-ok">pass</span></td></tr>
+        <tr><td>T5</td><td>Water balance: re-dryer capacity ≥ absorbed water</td><td>9,997 h, 0 violations <span class="tag t-ok">pass</span></td></tr>
+        <tr><td>T6</td><td>Condenser heat = evaporator heat + compressor work</td><td>0 violations <span class="tag t-ok">pass</span></td></tr>
+        <tr><td>T7</td><td>Regeneration ≤ 40 °C in every hour</td><td>0 violations <span class="tag t-ok">pass</span></td></tr>
+        <tr><td>T8</td><td>LiCl ≥ 10 points below saturation (no crystals)</td><td>0 violations <span class="tag t-ok">pass</span></td></tr>
+        <tr><td>T9</td><td>Worked hour: warm fails, cold works</td><td>17 °C, <i>a</i><sub>w</sub> 0.600 <span class="tag t-ok">pass</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <h3>7.2 Iteration history: what measuring changed</h3>
+  <table>
+    <tr><th style="width:9mm">Ver.</th><th>What we found by measuring</th><th>What we changed</th><th style="width:40mm">Effect</th></tr>
+    <tr><td>v0</td><td>Screening with a fixed 15% driving-force margin: warm absorber feasible 5.7% (Mumbai)</td><td>Replaced with exchanger effectiveness (E10–E11) and measured LiCl data (E3)</td><td>Warm design: 5.7% → 2.0%; the conclusion held and got sharper</td></tr>
+    <tr><td>v1</td><td>A 10 L stored-solution tank was planned to cover infeasible hours</td><td>Adaptive absorber temperature (warmest feasible) left 0 infeasible hours</td><td>Tank removed: −10 L, −12 kg</td></tr>
+    <tr><td>v1</td><td>Auxiliary power guessed at 37 W; first core layout ran 4.3 m/s</td><td>Computed from E16–E18; widened to 40/60 channels</td><td>13 W; Mumbai saving 27.6% (was understated)</td></tr>
+    <tr><td>v2</td><td>Only an equal-comfort baseline (45%), which over-states savings against real ACs that let RH drift</td><td>Added the "as sold" baseline (E8b) and made <b>same room state</b> the headline</td><td>Headline 45% → 27–29% (more defensible)</td></tr>
+    <tr><td>v2</td><td>Heating the re-dryer with condenser exhaust air alone leaves the film near the air's wet-bulb (~28 °C)</td><td>Moved the heat source to a hot-gas plate, capped at 40 °C</td><td>Design matches E11's <i>T</i><sub>reg</sub></td></tr>
+  </table>
+  <h3>7.3 Tricky cases</h3>
+  <table>
+    <tr><th style="width:36mm">Case</th><th>What could go wrong</th><th>What Coldsip does</th><th style="width:24mm">Evidence</th></tr>
+    <tr><td>Monsoon night, dew point 27 °C (Kolkata)</td><td>Re-drying margin shrinks</td><td>Controller lowers the absorber to ~13.5 °C (Kolkata median)</td><td>T5, Fig. 1</td></tr>
+    <tr><td>Hot afternoon, <i>T</i><sub>c</sub> &gt; 44 °C</td><td>Solution would exceed 40 °C</td><td>Hot-gas bypass caps the re-dryer at 40 °C</td><td>T7 (0 of 9,997 h)</td></tr>
+    <tr><td>Cold absorber below room dew point</td><td>Condensation on the membrane?</td><td>No: the film's vapour pressure (7.2 g/kg) is below the air's (10.5 g/kg), so the film absorbs vapour instead of condensing it</td><td>E4, worked hour</td></tr>
+    <tr><td>Over-concentration</td><td>LiCl crystallises, blocks channels</td><td>Operating range 20–29% vs 44.9% saturation; conductivity guard</td><td>T8</td></tr>
+    <tr><td>Membrane leak or power cut</td><td>Salt solution in a bedroom</td><td>Leak tray sensor stops pumps; films drain to a sealed tank</td><td>Design rule (§8); not yet tested in hardware</td></tr>
+    <tr><td>Dry season (SHR → 1)</td><td>Loop does nothing useful</td><td>Pumps off; AC behaves normally</td><td>T4</td></tr>
+  </table>
+  <div class="foot"><span>Coldsip · Round 1 proposal</span><span>8 / 10</span></div>
+</section>
+
+<!-- ============================ PAGE 9: CHEMICAL & MATERIAL ============================ -->
+<section class="page">
+  <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>Chemical and material selection</span></div>
+  <h2><span class="n">8</span>Chemical &amp; material selection</h2>
+  <h3 style="margin-top:0">8.1 Desiccant: why LiCl, used weak</h3>
+  <table>
+    <tr><th>Desiccant</th><th>Water-holding (sat. RH, 25 °C)</th><th>Corrosion</th><th>Toxicity</th><th>Fit for Coldsip</th></tr>
+    <tr class="hl"><td><b>LiCl (selected)</b></td><td>Strongest common salt, 11.3% <span class="ref">[4]</span>; property data to saturation <span class="ref">[3]</span></td><td>High on metals as a chloride, so the wetted path is <b>all polymer</b></td><td>Oral LD50 (rat) 526 mg/kg <span class="ref">[16]</span>; skin irritant</td><td>Strong enough to stay weak: Coldsip needs only 20–29 wt% (<i>a</i><sub>w</sub> 0.45–0.68), far from crystals</td></tr>
+    <tr><td>CaCl<sub>2</sub></td><td>Weaker (~29%)</td><td>Chloride, similar</td><td>Low</td><td>Cheaper fallback; needs colder absorber or more area</td></tr>
+    <tr><td>Potassium formate / acetate</td><td>Moderate (K-acetate 22.5%)</td><td>Up to ~1000× lower corrosion than chlorides <span class="ref">[15]</span></td><td>Low (de-icer grade)</td><td>Option for metal-tolerant designs; less public property data</td></tr>
+    <tr><td>Ionic liquids</td><td>Tunable</td><td>Low</td><td>Varies</td><td>Cost and supply: Round 2 study only</td></tr>
+  </table>
+  <div class="cols" style="margin-top:2.4mm">
+    <div>
+      <h3>8.2 Materials of the wetted path</h3>
+      <table>
+        <tr><th>Part</th><th>Material</th><th>Why</th></tr>
+        <tr><td>Membrane</td><td>Hydrophobic microporous PP or PTFE</td><td>Vapour passes; liquid is held back by surface tension, so no droplets reach room air</td></tr>
+        <tr><td>Plates, frames, manifolds</td><td>Injection-moulded PP (food-contact grade)</td><td>Chloride-proof, light, mass-producible</td></tr>
+        <tr><td>Cold/hot plates</td><td>Aluminium plate with PP-film barrier on the solution side</td><td>Heat transfer from refrigerant; salt never touches metal</td></tr>
+        <tr><td>Pumps</td><td>Diaphragm pumps, PP/EPDM wetted parts</td><td>Seal-less, low flow (≈ 1.6 mL/s)</td></tr>
+        <tr><td>Tubes, tank</td><td>PE/PP, sealed cartridge</td><td>Fill once, replaceable</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>8.3 Safety, leakage, service life, stability</h3>
+      <ul>
+        <li><b>Leakage:</b> three barriers: membrane, drip tray with a conductivity sensor, and drain-back to a sealed tank. Total inventory ≈ 1.7 L of 23% solution, of which ~0.3 kg is LiCl.</li>
+        <li><b>Toxicity:</b> LiCl is harmful if swallowed and irritates skin <span class="ref">[16]</span>. The weak operating solution, sealed cartridge and child-safe outdoor tank keep exposure away from users.</li>
+        <li><b>Stability:</b> LiCl does not degrade or evaporate; only water moves. The 10-point margin to saturation (T8) prevents crystallisation, including during long dry spells (pumps stop).</li>
+        <li><b>Service life:</b> PP membranes and frames do not corrode. The weak points are membrane fouling by dust and pump diaphragms. The design is a <b>filter-first</b> absorber behind the AC's existing filter, with replaceable cores.</li>
+        <li><b>Refrigerant:</b> unchanged R32 circuit with two extra plates; charge recalculated at install. No new refrigerant.</li>
+      </ul>
+      <h3>8.4 Maintenance</h3>
+      <table>
+        <tr><th>Task</th><th>Interval</th></tr>
+        <tr><td>Wash AC filter (as today)</td><td>2–4 weeks</td></tr>
+        <tr><td>Solution concentration self-check (automatic)</td><td>Continuous</td></tr>
+        <tr><td>Inspect cores, top up/replace cartridge</td><td>Annual service visit</td></tr>
+        <tr><td>Replace membrane cores (estimate)</td><td>5–7 years</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="box w" style="margin-top:2.4mm"><h4>Why not the "safer" salt by default?</h4>Coldsip's cold absorber lets the strongest salt run weak. At 20–29% LiCl the solution holds water about as loosely as a concentrated formate, while keeping a large margin to crystallisation in hot, dry hours. We keep potassium formate as the drop-in option if Voltas prefers a non-chloride for metal-tolerant designs. Choosing between them needs Round 2 property data.</div>
+  <div class="foot"><span>Coldsip · Round 1 proposal</span><span>9 / 10</span></div>
+</section>
+
+<!-- ============================ PAGE 10: COMMERCIAL + LIMITS + REFS ============================ -->
+<section class="page">
+  <div class="runhead"><span><b>Coldsip</b> · Cold to catch, warm to release</span><span>Scalability, cost, limits and references</span></div>
+  <h2><span class="n">9</span>Commercial scalability: cost, savings, payback, carbon</h2>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Bill of materials (engineering estimate, ₹/unit at volume)</th><th class="r">₹</th></tr>
+        <tr><td>Microporous membrane, 6.1 m²</td><td class="r">1,500</td></tr>
+        <tr><td>Moulded PP plates and frames (2 cores)</td><td class="r">1,000</td></tr>
+        <tr><td>Cold plate + hot-gas plate</td><td class="r">1,200</td></tr>
+        <tr><td>2 diaphragm micro-pumps</td><td class="r">1,000</td></tr>
+        <tr><td>Sensors (leak, RH, conductivity) + controller</td><td class="r">500</td></tr>
+        <tr><td>LiCl solution, tank, tubing, tray, fittings</td><td class="r">800</td></tr>
+        <tr><td>Polymer solution HX · assembly and test</td><td class="r">800</td></tr>
+        <tr class="hl"><td><b>Retrofit kit</b> (+ ₹1,000 installation)</td><td class="r"><b>6,800</b></td></tr>
+        <tr class="hl"><td><b>Factory-fit increment</b> (shared fan, controls, plates in headers)</td><td class="r"><b>~4,500</b></td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>Use case (model)</th><th class="r">kWh/yr</th><th class="r">₹/yr</th><th class="r">kg CO<sub>2</sub></th><th class="r">Payback retro / factory</th></tr>
+        <tr><td>Mumbai bedroom nights, same state</td><td class="r">62</td><td class="r">494</td><td class="r">45</td><td class="r">15.8 / 9.1 y</td></tr>
+        <tr><td>Mumbai bedroom, equal comfort</td><td class="r">178</td><td class="r">1,427</td><td class="r">130</td><td class="r">5.5 / 3.2 y</td></tr>
+        <tr class="hl"><td>Mumbai living room days, same state</td><td class="r">257</td><td class="r">2,056</td><td class="r">187</td><td class="r"><b>3.8 / 2.2 y</b></td></tr>
+        <tr class="hl"><td>Chennai living room days, same state</td><td class="r">285</td><td class="r">2,281</td><td class="r">207</td><td class="r"><b>3.4 / 2.0 y</b></td></tr>
+      </table>
+      <p class="small" style="margin-top:1mm">₹8/kWh assumed (Mumbai residential slabs ₹7.45–12.01/kWh <span class="ref">[23]</span>); grid factor 0.727 kg CO₂/kWh (CEA v20, FY 2023-24 <span class="ref">[17]</span>). <b>Honest reading:</b> night-only bedrooms do not pay back on electricity alone. The value there is comfort (50% vs 62% RH). Long-hour rooms pay back in 2–4 years.</p>
+      <div class="box b" style="margin-top:1.4mm"><h4>Roadmap</h4><b>R2 (Dec 2026):</b> CFD-free design freeze + optional bench data at a partner lab. <b>Phase 1:</b> factory-fit on premium humid-region inverter models (Mumbai, Chennai, Kolkata). <b>Phase 2:</b> service-centre retrofit kit for high-hour rooms. <b>Phase 3:</b> shared cores across 1–2 TR platforms; India adds 130–150 M ACs in 2025–35 <span class="ref">[19]</span>.</div>
+    </div>
+  </div>
+  <h2 style="margin-top:2.6mm"><span class="n">10</span>Limits we state openly</h2>
+  <ul class="small" style="columns:2;column-gap:6mm">
+    <li>LiCl water activity uses 25 °C data at 13–40 °C. Its temperature dependence is weak <span class="ref">[8]</span>; ±5% changes the saving by ≤ 1.2 points, and feasibility stays 100%.</li>
+    <li>Membrane effectiveness 0.65 is a design value (literature ≈ 0.55 <span class="ref">[9]</span>); at 0.50 the saving is 26.3% and feasibility 100%.</li>
+    <li>Constant compressor efficiency and no inverter part-load or cycling losses, the same for all three systems.</li>
+    <li>Single-room load model (UA, 0.7 ACH, occupancy) and typical-year weather, not measured homes.</li>
+    <li>Costs are estimates, not supplier quotes. No hardware or real users yet: this is a model-backed concept.</li>
+    <li>Retrofit needs refrigerant work at the outdoor unit (brazing, recharge); the factory route avoids it.</li>
+  </ul>
+  <p class="small" style="margin:1mm 0 0"><b>Annex A (Drive folder):</b> <span class="mono">coldsip_model.zip</span> holds the model, data, tests and figure scripts. One command per step reproduces every number (README inside). <b>Originality and tools:</b> the concept, analysis and report are the team's work. Published data and literature are cited. An AI coding assistant was used to help write the simulation code and edit text, and every result was checked by the automated tests above.</p>
+  <h3 style="margin-top:2.2mm">References</h3>
+  <ol style="font-size:6.25pt;line-height:1.32;columns:2;column-gap:6mm;margin:0;padding-left:4.2mm;color:#4a5263">
+    <li>Techfest IIT Bombay × Voltas, The Future-Cool Challenge problem statement, 2026. techfest.org/competitions/future-cool-challenge</li>
+    <li>RMI, "Rethinking Air Conditioning for a Hotter, More Humid World." rmi.org/rethinking-air-conditioning-for-a-hotter-more-humid-world</li>
+    <li>W.J. Hamer, Y.-C. Wu, "Osmotic coefficients and mean activity coefficients of uni-univalent electrolytes in water at 25 °C," J. Phys. Chem. Ref. Data 1(4), 1047 (1972), Table 9. srd.nist.gov/JPCRD/jpcrd15.pdf</li>
+    <li>L. Greenspan, "Humidity fixed points of binary saturated aqueous solutions," J. Res. NBS 81A, 89 (1977).</li>
+    <li>A.L. Buck, "New equations for computing vapor pressure and enhancement factor," J. Appl. Meteorol. 20, 1527 (1981).</li>
+    <li>I.H. Bell et al., "Pure and pseudo-pure fluid thermophysical property evaluation and the open-source library CoolProp," Ind. Eng. Chem. Res. 53, 2498 (2014).</li>
+    <li>Climate.OneBuilding.org, TMYx 2011–2025 for Mumbai 430030, Chennai 432790, Kolkata 428090, New Delhi 421820, Ahmedabad 426470.</li>
+    <li>M.R. Conde, "Properties of aqueous solutions of lithium and calcium chlorides," Int. J. Therm. Sci. 43, 367 (2004).</li>
+    <li>H. Bai et al., parallel-plate membrane liquid-desiccant dehumidifier, experimental and numerical study, Energy and Buildings (2018). nottingham-repository.worktribe.com/output/902104</li>
+    <li>Z. Li et al., "Performance optimization of the dehumidifier with parallel-plate membrane modules," Energy (2020).</li>
+    <li>7AC Technologies, "Methods and systems for mini-split liquid desiccant air conditioning," EP3667190A1.</li>
+    <li>AIChE CEP, "Catalyzing commercialization: retrofit dehumidifiers enhance air conditioner efficiency" (Helix Earth), Jan 2025.</li>
+    <li>E. Kozubal, NREL, "Energy storing and efficient air conditioner," DOE BTO Peer Review 2023 (Blue Frontier).</li>
+    <li>X. She et al., "Experimental study of a novel subcooling method based on liquid desiccant dehumidification," Appl. Therm. Eng. (2017).</li>
+    <li>NREL, "Corrosion of metal alloys in potassium acetate solutions for liquid desiccant dehumidification," IIR FRIDOC 145637.</li>
+    <li>Lithium chloride safety data sheet (oral LD50 rat 526 mg/kg; skin irritation), e.g. rsc.aux.eng.ufl.edu/_files/msds/2/lithium chloride.pdf</li>
+    <li>Central Electricity Authority, CO<sub>2</sub> Baseline Database v20 (FY 2023-24), weighted average 0.727 t/MWh.</li>
+    <li>Oxford Brookes University, variation in electricity use in Indian dwellings with and without air conditioning (RADAR).</li>
+    <li>India Energy &amp; Climate Center, UC Berkeley, "Stronger AC efficiency standards," 2025.</li>
+    <li>PESO, Ammonium Nitrate Rules, 2012. peso.gov.in</li>
+    <li>Voltas, "Meet the new Voltas Vertis AI," 2026 (humidity sensing, anti-over-cooling). voltas.com</li>
+    <li>TechCrunch, "Humidity sucks: Transaera has a new way to deal with it," Aug 2024.</li>
+    <li>MERC tariff orders for Mumbai distribution licensees, 2025 (as reported by trak.in).</li>
+  </ol>
+  <div class="foot"><span>Coldsip · Round 1 proposal · all numbers reproducible from Annex A</span><span>10 / 10</span></div>
+</section>
+</body>
+</html>
