@@ -45,6 +45,7 @@ PARAMS = dict(
     cp_sol=2.6,              # kJ/kg K LiCl solution ~35 wt% (approx.)
     P_aux=None,              # W, computed by size_exchangers() (pumps + extra fan pressure drop)
     aw_reg_shift=0.0,        # sensitivity: relative change of a_w at regenerator temperature (T-dependence)
+    xi_cap=None,             # optional concentration guard (e.g. 0.35 for CaCl2)
     xi_store=0.40,           # buffer-tank strong solution, used only if an hour cannot regenerate
     Q_solar=0.0, solar_hours=(),     # W solar gain (day scenario only)
     # membrane exchanger geometry (flat-plate, counter-flow, hydrophobic PP/PTFE membrane)
@@ -95,21 +96,31 @@ def W_of_pv(pv):
 def pv_of_W(W):
     return W * P_ATM / (0.62198 + W)
 
-_tab = np.genfromtxt([l for l in open(os.path.join(HERE, "data", "licl_hamer_wu_1972_table9.csv")) if not l.startswith("#")],
-                     delimiter=",", comments="#", names=True)
-_m, _phi = _tab["m"], _tab["phi"]
-_xi_tab = _m * M_LICL / (1 + _m * M_LICL)
-_aw_tab = np.exp(-2 * _m * M_W * _phi)          # E3 a_w = exp(-nu m M_w phi), nu = 2
+DESICCANTS = {  # name: (data file, ions per formula unit nu, molar mass kg/mol)
+    "LiCl": ("licl_hamer_wu_1972_table9.csv", 2, M_LICL),
+    "CaCl2": ("cacl2_staples_nuttall_1977_table26.csv", 3, 0.110984),
+}
+DESICCANT = os.environ.get("COLDSIP_DESICCANT", "LiCl")
+
+def load_desiccant(name):
+    """E3 data: water activity vs mass fraction from NIST-evaluated osmotic coefficients at 25 C."""
+    global _xi_tab, _aw_tab, AW_SAT, XI_SAT, DESICCANT
+    fname, nu, M = DESICCANTS[name]
+    t = np.genfromtxt([l for l in open(os.path.join(HERE, "data", fname)) if not l.startswith("#")],
+                      delimiter=",", names=True)
+    m, phi = t["m"], t["phi"]
+    _xi_tab = m * M / (1 + m * M)
+    _aw_tab = np.exp(-nu * m * M_W * phi)          # E3 a_w = exp(-nu m M_w phi)
+    AW_SAT, XI_SAT, DESICCANT = float(_aw_tab[-1]), float(_xi_tab[-1]), name
+
+load_desiccant(DESICCANT)
 
 def aw_of_xi(xi):
-    """E3  water activity of LiCl solution vs mass fraction (25 C data, assumed T-independent)."""
+    """E3  water activity vs mass fraction (25 C data, assumed T-independent)."""
     return float(np.interp(xi, _xi_tab, _aw_tab))
 
 def xi_of_aw(aw):
     return float(np.interp(aw, _aw_tab[::-1], _xi_tab[::-1]))
-
-AW_SAT = float(_aw_tab[-1])       # saturated LiCl (crystallisation limit)
-XI_SAT = float(_xi_tab[-1])
 
 def W_eq(T, aw):
     """E4  humidity ratio of air in equilibrium with solution at T."""
@@ -213,7 +224,8 @@ def coldsip(Qs, Ql, Wr, Wo, DB, Tc, p=PARAMS, cold=True):
     for Te_abs in grid:
         Td = Te_abs + p["dT_ref"]
         aw, mw = absorber_aw_needed(Td, Ql, Wr)
-        if aw is None or aw < AW_SAT * 1.05:
+        aw_floor = max(AW_SAT * 1.05, aw_of_xi(p["xi_cap"])) if p.get("xi_cap") else AW_SAT * 1.05
+        if aw is None or aw < aw_floor:
             continue
         if regen_capacity(aw, Treg, Wo) >= mw:
             best = (Te_abs, Td, aw, mw); break

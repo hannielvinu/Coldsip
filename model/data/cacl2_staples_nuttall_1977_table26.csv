@@ -1,0 +1,27 @@
+# Osmotic coefficient (phi) and water activity (aw) of aqueous CaCl2 at 298.15 K vs molality m (mol/kg water)
+# Source: B.R. Staples and R.L. Nuttall, "The activity and osmotic coefficients of aqueous calcium chloride at 298.15 K",
+# J. Phys. Chem. Ref. Data 6, 385 (1977), Table 26. https://srd.nist.gov/jpcrdreprint/1.555551.pdf
+# Rows above ~7.4 mol/kg are supersaturated at 25 C and are not used by the model (limit set at 7.0 mol/kg).
+m,phi,aw
+0.1,0.8516,0.995408
+0.2,0.8568,0.990782
+0.3,0.8721,0.985960
+0.4,0.8915,0.980912
+0.5,0.9134,0.975621
+0.6,0.9370,0.970072
+0.7,0.9621,0.964256
+0.8,0.9884,0.958163
+0.9,1.0159,0.951785
+1.0,1.0444,0.945117
+1.5,1.2004,0.907271
+2.0,1.3754,0.861853
+2.5,1.5660,0.809293
+3.0,1.7685,0.750702
+3.5,1.9781,0.6879
+4.0,2.1885,0.6231
+4.5,2.3926,0.5588
+5.0,2.5826,0.4976
+5.5,2.7515,0.4414
+6.0,2.8932,0.3913
+6.5,3.0041,0.3481
+7.0,3.0833,0.3115

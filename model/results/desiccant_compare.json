@@ -1,0 +1,108 @@
+{
+ "LiCl": {
+  "Delhi": {
+   "regen_feasible_pct_cold": 100.0,
+   "saving_same_state_pct": 27.7,
+   "saving_pct": 39.8,
+   "xi_range": [
+    0.203,
+    0.276
+   ],
+   "Te_coldsip_median": 15.0
+  },
+  "Ahmedabad": {
+   "regen_feasible_pct_cold": 100.0,
+   "saving_same_state_pct": 29.0,
+   "saving_pct": 38.5,
+   "xi_range": [
+    0.208,
+    0.285
+   ],
+   "Te_coldsip_median": 17.5
+  },
+  "Mumbai": {
+   "regen_feasible_pct_cold": 100.0,
+   "saving_same_state_pct": 27.6,
+   "saving_pct": 45.0,
+   "xi_range": [
+    0.209,
+    0.27
+   ],
+   "Te_coldsip_median": 15.0
+  },
+  "Chennai": {
+   "regen_feasible_pct_cold": 100.0,
+   "saving_same_state_pct": 26.8,
+   "saving_pct": 45.4,
+   "xi_range": [
+    0.209,
+    0.273
+   ],
+   "Te_coldsip_median": 15.0
+  },
+  "Kolkata": {
+   "regen_feasible_pct_cold": 100.0,
+   "saving_same_state_pct": 26.6,
+   "saving_pct": 43.4,
+   "xi_range": [
+    0.204,
+    0.255
+   ],
+   "Te_coldsip_median": 13.5
+  },
+  "_saturation_xi_25C": 0.449
+ },
+ "CaCl2": {
+  "Delhi": {
+   "regen_feasible_pct_cold": 100.0,
+   "saving_same_state_pct": 26.4,
+   "saving_pct": 39.0,
+   "xi_range": [
+    0.285,
+    0.349
+   ],
+   "Te_coldsip_median": 15.0
+  },
+  "Ahmedabad": {
+   "regen_feasible_pct_cold": 100.0,
+   "saving_same_state_pct": 26.3,
+   "saving_pct": 37.1,
+   "xi_range": [
+    0.289,
+    0.349
+   ],
+   "Te_coldsip_median": 17.0
+  },
+  "Mumbai": {
+   "regen_feasible_pct_cold": 100.0,
+   "saving_same_state_pct": 27.6,
+   "saving_pct": 44.7,
+   "xi_range": [
+    0.291,
+    0.349
+   ],
+   "Te_coldsip_median": 15.0
+  },
+  "Chennai": {
+   "regen_feasible_pct_cold": 100.0,
+   "saving_same_state_pct": 26.5,
+   "saving_pct": 45.0,
+   "xi_range": [
+    0.291,
+    0.348
+   ],
+   "Te_coldsip_median": 15.0
+  },
+  "Kolkata": {
+   "regen_feasible_pct_cold": 100.0,
+   "saving_same_state_pct": 26.6,
+   "saving_pct": 43.4,
+   "xi_range": [
+    0.285,
+    0.344
+   ],
+   "Te_coldsip_median": 13.5
+  },
+  "_saturation_xi_25C": 0.437
+ }
+}
