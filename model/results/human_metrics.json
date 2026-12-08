@@ -1,0 +1,22 @@
+{
+ "Delhi": {
+  "pct_hours_above_60RH_normal_AC": 46.8,
+  "litres_per_night": 3.4
+ },
+ "Ahmedabad": {
+  "pct_hours_above_60RH_normal_AC": 36.6,
+  "litres_per_night": 2.9
+ },
+ "Mumbai": {
+  "pct_hours_above_60RH_normal_AC": 62.1,
+  "litres_per_night": 3.3
+ },
+ "Chennai": {
+  "pct_hours_above_60RH_normal_AC": 69.9,
+  "litres_per_night": 3.3
+ },
+ "Kolkata": {
+  "pct_hours_above_60RH_normal_AC": 87.4,
+  "litres_per_night": 3.7
+ }
+}
