@@ -1,0 +1,867 @@
+{
+ "desiccant": "CaCl2",
+ "map": {
+  "DB": [
+   26,
+   28,
+   30,
+   32,
+   34,
+   36,
+   38,
+   40,
+   42,
+   44,
+   46
+  ],
+  "DP": [
+   14,
+   16,
+   18,
+   20,
+   22,
+   24,
+   26,
+   28,
+   30
+  ],
+  "cells": [
+   [
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 2.019,
+     "Treg": 34.0,
+     "RH_normal": 49.2
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 2.545,
+     "Treg": 36.0,
+     "RH_normal": 46.2
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 3.128,
+     "Treg": 38.0,
+     "RH_normal": 44.4
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 3.773,
+     "Treg": 40.0,
+     "RH_normal": 43.1
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 3.773,
+     "Treg": 40.0,
+     "RH_normal": 42.2
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 3.773,
+     "Treg": 40.0,
+     "RH_normal": 41.5
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 3.773,
+     "Treg": 40.0,
+     "RH_normal": 41.0
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 3.773,
+     "Treg": 40.0,
+     "RH_normal": 40.5
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 3.773,
+     "Treg": 40.0,
+     "RH_normal": 40.2
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 3.773,
+     "Treg": 40.0,
+     "RH_normal": 39.9
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.114,
+     "cap_kgh": 3.773,
+     "Treg": 40.0,
+     "RH_normal": 39.6
+    }
+   ],
+   [
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 1.538,
+     "Treg": 34.0,
+     "RH_normal": 52.0
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 2.045,
+     "Treg": 36.0,
+     "RH_normal": 48.4
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 2.606,
+     "Treg": 38.0,
+     "RH_normal": 46.1
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 3.227,
+     "Treg": 40.0,
+     "RH_normal": 44.6
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 3.227,
+     "Treg": 40.0,
+     "RH_normal": 43.5
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 3.227,
+     "Treg": 40.0,
+     "RH_normal": 42.6
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 3.227,
+     "Treg": 40.0,
+     "RH_normal": 42.0
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 3.227,
+     "Treg": 40.0,
+     "RH_normal": 41.4
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 3.227,
+     "Treg": 40.0,
+     "RH_normal": 41.0
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 3.227,
+     "Treg": 40.0,
+     "RH_normal": 40.6
+    },
+    {
+     "ok": true,
+     "T_abs": 23.0,
+     "kgh": 0.162,
+     "cap_kgh": 3.227,
+     "Treg": 40.0,
+     "RH_normal": 40.3
+    }
+   ],
+   [
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 1.125,
+     "Treg": 34.0,
+     "RH_normal": 55.2
+    },
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 1.626,
+     "Treg": 36.0,
+     "RH_normal": 50.8
+    },
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 2.181,
+     "Treg": 38.0,
+     "RH_normal": 48.1
+    },
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 2.795,
+     "Treg": 40.0,
+     "RH_normal": 46.2
+    },
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 2.795,
+     "Treg": 40.0,
+     "RH_normal": 44.9
+    },
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 2.795,
+     "Treg": 40.0,
+     "RH_normal": 43.9
+    },
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 2.795,
+     "Treg": 40.0,
+     "RH_normal": 43.1
+    },
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 2.795,
+     "Treg": 40.0,
+     "RH_normal": 42.4
+    },
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 2.795,
+     "Treg": 40.0,
+     "RH_normal": 41.9
+    },
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 2.795,
+     "Treg": 40.0,
+     "RH_normal": 41.5
+    },
+    {
+     "ok": true,
+     "T_abs": 22.5,
+     "kgh": 0.215,
+     "cap_kgh": 2.795,
+     "Treg": 40.0,
+     "RH_normal": 41.1
+    }
+   ],
+   [
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 0.638,
+     "Treg": 34.0,
+     "RH_normal": 58.7
+    },
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 1.129,
+     "Treg": 36.0,
+     "RH_normal": 53.5
+    },
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 1.674,
+     "Treg": 38.0,
+     "RH_normal": 50.3
+    },
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 2.277,
+     "Treg": 40.0,
+     "RH_normal": 48.1
+    },
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 2.277,
+     "Treg": 40.0,
+     "RH_normal": 46.5
+    },
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 2.277,
+     "Treg": 40.0,
+     "RH_normal": 45.3
+    },
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 2.277,
+     "Treg": 40.0,
+     "RH_normal": 44.3
+    },
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 2.277,
+     "Treg": 40.0,
+     "RH_normal": 43.6
+    },
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 2.277,
+     "Treg": 40.0,
+     "RH_normal": 42.9
+    },
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 2.277,
+     "Treg": 40.0,
+     "RH_normal": 42.4
+    },
+    {
+     "ok": true,
+     "T_abs": 22.0,
+     "kgh": 0.275,
+     "cap_kgh": 2.277,
+     "Treg": 40.0,
+     "RH_normal": 42.0
+    }
+   ],
+   [
+    {
+     "ok": true,
+     "T_abs": 20.0,
+     "kgh": 0.343,
+     "cap_kgh": 0.462,
+     "Treg": 34.0,
+     "RH_normal": 62.7
+    },
+    {
+     "ok": true,
+     "T_abs": 21.0,
+     "kgh": 0.343,
+     "cap_kgh": 0.687,
+     "Treg": 36.0,
+     "RH_normal": 56.6
+    },
+    {
+     "ok": true,
+     "T_abs": 21.0,
+     "kgh": 0.343,
+     "cap_kgh": 1.234,
+     "Treg": 38.0,
+     "RH_normal": 52.7
+    },
+    {
+     "ok": true,
+     "T_abs": 21.0,
+     "kgh": 0.343,
+     "cap_kgh": 1.84,
+     "Treg": 40.0,
+     "RH_normal": 50.2
+    },
+    {
+     "ok": true,
+     "T_abs": 21.0,
+     "kgh": 0.343,
+     "cap_kgh": 1.84,
+     "Treg": 40.0,
+     "RH_normal": 48.3
+    },
+    {
+     "ok": true,
+     "T_abs": 21.0,
+     "kgh": 0.343,
+     "cap_kgh": 1.84,
+     "Treg": 40.0,
+     "RH_normal": 46.9
+    },
+    {
+     "ok": true,
+     "T_abs": 21.0,
+     "kgh": 0.343,
+     "cap_kgh": 1.84,
+     "Treg": 40.0,
+     "RH_normal": 45.7
+    },
+    {
+     "ok": true,
+     "T_abs": 21.0,
+     "kgh": 0.343,
+     "cap_kgh": 1.84,
+     "Treg": 40.0,
+     "RH_normal": 44.8
+    },
+    {
+     "ok": true,
+     "T_abs": 21.0,
+     "kgh": 0.343,
+     "cap_kgh": 1.84,
+     "Treg": 40.0,
+     "RH_normal": 44.1
+    },
+    {
+     "ok": true,
+     "T_abs": 21.0,
+     "kgh": 0.343,
+     "cap_kgh": 1.84,
+     "Treg": 40.0,
+     "RH_normal": 43.5
+    },
+    {
+     "ok": true,
+     "T_abs": 21.0,
+     "kgh": 0.343,
+     "cap_kgh": 1.84,
+     "Treg": 40.0,
+     "RH_normal": 43.0
+    }
+   ],
+   [
+    {
+     "ok": true,
+     "T_abs": 17.0,
+     "kgh": 0.418,
+     "cap_kgh": 0.519,
+     "Treg": 34.0,
+     "RH_normal": 67.1
+    },
+    {
+     "ok": true,
+     "T_abs": 19.0,
+     "kgh": 0.418,
+     "cap_kgh": 0.442,
+     "Treg": 36.0,
+     "RH_normal": 60.0
+    },
+    {
+     "ok": true,
+     "T_abs": 20.0,
+     "kgh": 0.418,
+     "cap_kgh": 0.683,
+     "Treg": 38.0,
+     "RH_normal": 55.5
+    },
+    {
+     "ok": true,
+     "T_abs": 20.0,
+     "kgh": 0.418,
+     "cap_kgh": 1.284,
+     "Treg": 40.0,
+     "RH_normal": 52.5
+    },
+    {
+     "ok": true,
+     "T_abs": 20.0,
+     "kgh": 0.418,
+     "cap_kgh": 1.284,
+     "Treg": 40.0,
+     "RH_normal": 50.3
+    },
+    {
+     "ok": true,
+     "T_abs": 20.0,
+     "kgh": 0.418,
+     "cap_kgh": 1.284,
+     "Treg": 40.0,
+     "RH_normal": 48.6
+    },
+    {
+     "ok": true,
+     "T_abs": 20.0,
+     "kgh": 0.418,
+     "cap_kgh": 1.284,
+     "Treg": 40.0,
+     "RH_normal": 47.3
+    },
+    {
+     "ok": true,
+     "T_abs": 20.0,
+     "kgh": 0.418,
+     "cap_kgh": 1.284,
+     "Treg": 40.0,
+     "RH_normal": 46.3
+    },
+    {
+     "ok": true,
+     "T_abs": 20.0,
+     "kgh": 0.418,
+     "cap_kgh": 1.284,
+     "Treg": 40.0,
+     "RH_normal": 45.4
+    },
+    {
+     "ok": true,
+     "T_abs": 20.0,
+     "kgh": 0.418,
+     "cap_kgh": 1.284,
+     "Treg": 40.0,
+     "RH_normal": 44.7
+    },
+    {
+     "ok": true,
+     "T_abs": 20.0,
+     "kgh": 0.418,
+     "cap_kgh": 1.284,
+     "Treg": 40.0,
+     "RH_normal": 44.1
+    }
+   ],
+   [
+    {
+     "ok": true,
+     "T_abs": 14.0,
+     "kgh": 0.502,
+     "cap_kgh": 0.537,
+     "Treg": 34.0,
+     "RH_normal": 72.1
+    },
+    {
+     "ok": true,
+     "T_abs": 15.5,
+     "kgh": 0.502,
+     "cap_kgh": 0.617,
+     "Treg": 36.0,
+     "RH_normal": 63.8
+    },
+    {
+     "ok": true,
+     "T_abs": 17.5,
+     "kgh": 0.502,
+     "cap_kgh": 0.511,
+     "Treg": 38.0,
+     "RH_normal": 58.6
+    },
+    {
+     "ok": true,
+     "T_abs": 18.5,
+     "kgh": 0.502,
+     "cap_kgh": 0.772,
+     "Treg": 40.0,
+     "RH_normal": 55.1
+    },
+    {
+     "ok": true,
+     "T_abs": 18.5,
+     "kgh": 0.502,
+     "cap_kgh": 0.772,
+     "Treg": 40.0,
+     "RH_normal": 52.5
+    },
+    {
+     "ok": true,
+     "T_abs": 18.5,
+     "kgh": 0.502,
+     "cap_kgh": 0.772,
+     "Treg": 40.0,
+     "RH_normal": 50.6
+    },
+    {
+     "ok": true,
+     "T_abs": 18.5,
+     "kgh": 0.502,
+     "cap_kgh": 0.772,
+     "Treg": 40.0,
+     "RH_normal": 49.1
+    },
+    {
+     "ok": true,
+     "T_abs": 18.5,
+     "kgh": 0.502,
+     "cap_kgh": 0.772,
+     "Treg": 40.0,
+     "RH_normal": 47.8
+    },
+    {
+     "ok": true,
+     "T_abs": 18.5,
+     "kgh": 0.502,
+     "cap_kgh": 0.772,
+     "Treg": 40.0,
+     "RH_normal": 46.8
+    },
+    {
+     "ok": true,
+     "T_abs": 18.5,
+     "kgh": 0.502,
+     "cap_kgh": 0.772,
+     "Treg": 40.0,
+     "RH_normal": 46.0
+    },
+    {
+     "ok": true,
+     "T_abs": 18.5,
+     "kgh": 0.502,
+     "cap_kgh": 0.772,
+     "Treg": 40.0,
+     "RH_normal": 45.3
+    }
+   ],
+   [
+    null,
+    {
+     "ok": true,
+     "T_abs": 12.0,
+     "kgh": 0.597,
+     "cap_kgh": 0.761,
+     "Treg": 36.0,
+     "RH_normal": 68.0
+    },
+    {
+     "ok": true,
+     "T_abs": 14.0,
+     "kgh": 0.597,
+     "cap_kgh": 0.617,
+     "Treg": 38.0,
+     "RH_normal": 62.0
+    },
+    {
+     "ok": true,
+     "T_abs": 15.5,
+     "kgh": 0.597,
+     "cap_kgh": 0.687,
+     "Treg": 40.0,
+     "RH_normal": 58.0
+    },
+    {
+     "ok": true,
+     "T_abs": 15.5,
+     "kgh": 0.597,
+     "cap_kgh": 0.687,
+     "Treg": 40.0,
+     "RH_normal": 55.0
+    },
+    {
+     "ok": true,
+     "T_abs": 15.5,
+     "kgh": 0.597,
+     "cap_kgh": 0.687,
+     "Treg": 40.0,
+     "RH_normal": 52.8
+    },
+    {
+     "ok": true,
+     "T_abs": 15.5,
+     "kgh": 0.597,
+     "cap_kgh": 0.687,
+     "Treg": 40.0,
+     "RH_normal": 51.0
+    },
+    {
+     "ok": true,
+     "T_abs": 15.5,
+     "kgh": 0.597,
+     "cap_kgh": 0.687,
+     "Treg": 40.0,
+     "RH_normal": 49.6
+    },
+    {
+     "ok": true,
+     "T_abs": 15.5,
+     "kgh": 0.597,
+     "cap_kgh": 0.687,
+     "Treg": 40.0,
+     "RH_normal": 48.5
+    },
+    {
+     "ok": true,
+     "T_abs": 15.5,
+     "kgh": 0.597,
+     "cap_kgh": 0.687,
+     "Treg": 40.0,
+     "RH_normal": 47.5
+    },
+    {
+     "ok": true,
+     "T_abs": 15.5,
+     "kgh": 0.597,
+     "cap_kgh": 0.687,
+     "Treg": 40.0,
+     "RH_normal": 46.7
+    }
+   ],
+   [
+    null,
+    null,
+    {
+     "ok": true,
+     "T_abs": 10.0,
+     "kgh": 0.702,
+     "cap_kgh": 0.859,
+     "Treg": 38.0,
+     "RH_normal": 65.9
+    },
+    {
+     "ok": true,
+     "T_abs": 11.5,
+     "kgh": 0.702,
+     "cap_kgh": 0.917,
+     "Treg": 40.0,
+     "RH_normal": 61.2
+    },
+    {
+     "ok": true,
+     "T_abs": 11.5,
+     "kgh": 0.702,
+     "cap_kgh": 0.917,
+     "Treg": 40.0,
+     "RH_normal": 57.8
+    },
+    {
+     "ok": true,
+     "T_abs": 11.5,
+     "kgh": 0.702,
+     "cap_kgh": 0.917,
+     "Treg": 40.0,
+     "RH_normal": 55.2
+    },
+    {
+     "ok": true,
+     "T_abs": 11.5,
+     "kgh": 0.702,
+     "cap_kgh": 0.917,
+     "Treg": 40.0,
+     "RH_normal": 53.2
+    },
+    {
+     "ok": true,
+     "T_abs": 11.5,
+     "kgh": 0.702,
+     "cap_kgh": 0.917,
+     "Treg": 40.0,
+     "RH_normal": 51.6
+    },
+    {
+     "ok": true,
+     "T_abs": 11.5,
+     "kgh": 0.702,
+     "cap_kgh": 0.917,
+     "Treg": 40.0,
+     "RH_normal": 50.3
+    },
+    {
+     "ok": true,
+     "T_abs": 11.5,
+     "kgh": 0.702,
+     "cap_kgh": 0.917,
+     "Treg": 40.0,
+     "RH_normal": 49.1
+    },
+    {
+     "ok": true,
+     "T_abs": 11.5,
+     "kgh": 0.702,
+     "cap_kgh": 0.917,
+     "Treg": 40.0,
+     "RH_normal": 48.2
+    }
+   ]
+  ]
+ },
+ "map_summary": {
+  "points": 96,
+  "feasible": 96,
+  "min_margin_pct": 1.8
+ },
+ "charge": {
+  "V_cold_mL": 27.0,
+  "V_hot_mL": 40.5,
+  "rho_two_phase": 105.5,
+  "rho_hot_gas": 65.9,
+  "added_g": 5.5,
+  "typical_charge_g": 1050,
+  "note": "sample 1.5 TR R32 label: 1.05 kg (demo label); plate geometry is the design estimate",
+  "added_pct": 0.5
+ },
+ "economics": {
+  "tariff": 8.0,
+  "ef": 0.727,
+  "years": 10,
+  "discount": 0.08,
+  "cases": {
+   "Mumbai bedroom nights": {
+    "kWh": 62,
+    "rs": 494,
+    "co2_kg": 45,
+    "co2_10y_kg": 449,
+    "npv_factory": -1183,
+    "npv_kit": -4483
+   },
+   "Mumbai living room days": {
+    "kWh": 257,
+    "rs": 2056,
+    "co2_kg": 187,
+    "co2_10y_kg": 1868,
+    "npv_factory": 9296,
+    "npv_kit": 5996
+   },
+   "Chennai living room days": {
+    "kWh": 285,
+    "rs": 2281,
+    "co2_kg": 207,
+    "co2_10y_kg": 2073,
+    "npv_factory": 10804,
+    "npv_kit": 7504
+   }
+  }
+ }
+}

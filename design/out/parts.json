@@ -1,0 +1,192 @@
+[
+ {
+  "module": "coldsip_absorber_indoor",
+  "part": "housing (PP, moulded)",
+  "size_mm": [
+   340.0,
+   220.0,
+   140.0
+  ],
+  "volume_cm3": 697.3
+ },
+ {
+  "module": "coldsip_absorber_indoor",
+  "part": "membrane plate stack (40 channels)",
+  "size_mm": [
+   300.0,
+   176.1,
+   96.0
+  ],
+  "volume_cm3": 691.2
+ },
+ {
+  "module": "coldsip_absorber_indoor",
+  "part": "core frame (PP)",
+  "size_mm": [
+   308.0,
+   188.0,
+   100.0
+  ],
+  "volume_cm3": 390.4
+ },
+ {
+  "module": "coldsip_absorber_indoor",
+  "part": "cold plate (Al, R32 two-phase)",
+  "size_mm": [
+   310.0,
+   190.0,
+   5.0
+  ],
+  "volume_cm3": 294.5
+ },
+ {
+  "module": "coldsip_absorber_indoor",
+  "part": "drip tray + leak sensor",
+  "size_mm": [
+   331.0,
+   211.0,
+   4.0
+  ],
+  "volume_cm3": 279.4
+ },
+ {
+  "module": "coldsip_absorber_indoor",
+  "part": "diaphragm pump 3 W",
+  "size_mm": [
+   46.0,
+   34.0,
+   22.0
+  ],
+  "volume_cm3": 34.4
+ },
+ {
+  "module": "coldsip_absorber_indoor",
+  "part": "refrigerant fitting A",
+  "size_mm": [
+   18.0,
+   9.6,
+   9.6
+  ],
+  "volume_cm3": 1.3
+ },
+ {
+  "module": "coldsip_absorber_indoor",
+  "part": "refrigerant fitting B",
+  "size_mm": [
+   18.0,
+   9.6,
+   9.6
+  ],
+  "volume_cm3": 1.3
+ },
+ {
+  "module": "coldsip_absorber_indoor",
+  "part": "solution ports (2 x 6 mm)",
+  "size_mm": [
+   21.0,
+   14.0,
+   6.0
+  ],
+  "volume_cm3": 0.8
+ },
+ {
+  "module": "coldsip_redryer_outdoor",
+  "part": "housing (PP, moulded)",
+  "size_mm": [
+   310.0,
+   150.0,
+   360.0
+  ],
+  "volume_cm3": 918.9
+ },
+ {
+  "module": "coldsip_redryer_outdoor",
+  "part": "membrane plate stack (60 channels)",
+  "size_mm": [
+   266.1,
+   106.0,
+   300.0
+  ],
+  "volume_cm3": 1144.8
+ },
+ {
+  "module": "coldsip_redryer_outdoor",
+  "part": "core frame (PP)",
+  "size_mm": [
+   278.0,
+   110.0,
+   308.0
+  ],
+  "volume_cm3": 508.6
+ },
+ {
+  "module": "coldsip_redryer_outdoor",
+  "part": "hot-gas plate (Al, capped 40 C)",
+  "size_mm": [
+   280.0,
+   5.0,
+   300.0
+  ],
+  "volume_cm3": 420.0
+ },
+ {
+  "module": "coldsip_redryer_outdoor",
+  "part": "drip tray + leak sensor",
+  "size_mm": [
+   301.0,
+   141.0,
+   4.0
+  ],
+  "volume_cm3": 169.8
+ },
+ {
+  "module": "coldsip_redryer_outdoor",
+  "part": "diaphragm pump 3 W",
+  "size_mm": [
+   46.0,
+   34.0,
+   22.0
+  ],
+  "volume_cm3": 34.4
+ },
+ {
+  "module": "coldsip_redryer_outdoor",
+  "part": "refrigerant fitting A",
+  "size_mm": [
+   18.0,
+   9.6,
+   9.6
+  ],
+  "volume_cm3": 1.3
+ },
+ {
+  "module": "coldsip_redryer_outdoor",
+  "part": "refrigerant fitting B",
+  "size_mm": [
+   18.0,
+   9.6,
+   9.6
+  ],
+  "volume_cm3": 1.3
+ },
+ {
+  "module": "coldsip_redryer_outdoor",
+  "part": "sealed tank 0.5 L (flat)",
+  "size_mm": [
+   180.0,
+   110.0,
+   25.0
+  ],
+  "volume_cm3": 495.0
+ },
+ {
+  "module": "coldsip_redryer_outdoor",
+  "part": "solution heat exchanger",
+  "size_mm": [
+   80.0,
+   30.0,
+   28.0
+  ],
+  "volume_cm3": 67.2
+ }
+]
