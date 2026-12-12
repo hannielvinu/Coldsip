@@ -12,7 +12,10 @@
 <body>
 <header class="top">
   <div class="brand"><span class="drop" aria-hidden="true"></span><b>Cold<span>sip</span></b> Copilot</div>
-  <button id="voiceBtn" class="ghost" aria-pressed="true" title="Voice on/off">🔊 Voice on</button>
+  <div class="row tight">
+    <button id="gestBtn" class="ghost" aria-pressed="false" title="Control with hand gestures">✋ Gestures off</button>
+    <button id="voiceBtn" class="ghost" aria-pressed="true" title="Voice on/off">🔊 Voice on</button>
+  </div>
 </header>
 
 <main>
@@ -25,7 +28,8 @@
       <button id="startBtn" class="primary big">▶ Start (talk to me)</button>
       <button id="autoBtn" class="secondary big">⚡ Watch the 60-second demo</button>
     </div>
-    <p class="fine">No login, no key, nothing leaves your phone. The camera and microphone are used only in this page.</p>
+    <p class="say">✋ Hands-free: tap <b>Gestures</b> (top right), then show an open palm to start, 👍 for the demo, or hold up 1–5 fingers to answer.</p>
+    <p class="fine">No login, no key, nothing leaves your phone. Camera, microphone and hand tracking run only on this device.</p>
   </section>
 
   <!-- STEP 1: camera -->
@@ -121,8 +125,14 @@
     </details>
   </section>
 </main>
+<div id="gbox" class="gbox" hidden>
+  <div class="gview"><video id="gvideo" playsinline muted></video><canvas id="gcanvas"></canvas><div id="gring" class="gring"></div></div>
+  <div id="glabel" class="glabel">Show your hand</div>
+  <div class="glegend">✋ next · 1–5 fingers pick · 👍 ok · ✊ switch mode</div>
+</div>
 <p id="toast" role="status" aria-live="polite"></p>
 <footer>Coldsip · Cold to catch, warm to release · <a href="https://github.com/hannielvinu/Coldsip">source and model</a></footer>
 <script src="app.js"></script>
+<script type="module" src="gesture.js"></script>
 </body>
 </html>

@@ -229,3 +229,29 @@ $('autoBtn').onclick = async () => {
 const _loadAndPlay = loadAndPlay;
 loadAndPlay = async function () { await _loadAndPlay(); if (S.auto) { await wait(1200); await showPlan(); } };
 if (new URLSearchParams(location.search).get('auto') === '1') window.addEventListener('load', () => setTimeout(() => $('autoBtn').click(), 600));
+
+// ---------- hand gestures
+S.gest = false;
+const G = () => window.ColdsipGestures;
+async function setGestures(on) {
+  S.gest = on; $('gestBtn').textContent = on ? '✋ Gestures on' : '✋ Gestures off'; $('gestBtn').setAttribute('aria-pressed', on);
+  if (!G()) { toast('Gesture module is still loading. Try again in a second.'); S.gest = false; return; }
+  if (on) { const ok = await G().startGestures(); if (!ok) { S.gest = false; $('gestBtn').textContent = '✋ Gestures off'; } else speak('Gestures on. Show an open palm to continue, or hold up fingers to pick an answer.'); }
+  else G().stopGestures();
+}
+$('gestBtn').onclick = () => setGestures(!S.gest);
+function activeStep() { const s = document.querySelector('.step.active'); return s ? s.id : ''; }
+window.addEventListener('coldsip-gesture', (e) => {
+  const { name, fingers } = e.detail; const st = activeStep();
+  if (st === 's-start') { if (name === 'Thumb_Up') $('autoBtn').click(); else if (name === 'Open_Palm') $('startBtn').click(); return; }
+  if (st === 's-cam') { if (name === 'Thumb_Up') $('sampleBtn').click(); else if (name === 'Open_Palm') $('skipCam').click(); return; }
+  if (st === 's-ask') { const b = $('qChips').querySelectorAll('button'); const n = fingers || (name === 'Pointing_Up' ? 1 : name === 'Victory' ? 2 : 0); if (n >= 1 && n <= b.length) { b[n - 1].click(); toast(`✋ ${n} → ${b[n - 1].textContent}`); } return; }
+  if (st === 's-night') { if (name === 'Closed_Fist') { const m = S.mode === 'dry' ? 'same' : 'dry'; setMode(m); play(); toast(m === 'dry' ? 'Dry sleep: 50% humidity' : 'Save money: same humidity'); } else if (name === 'Open_Palm' || name === 'Thumb_Up') $('planBtn').click(); return; }
+  if (st === 's-plan') { if (name === 'Open_Palm') $('againBtn').click(); }
+});
+// the label camera and the gesture camera can't run together on most phones
+const _openCamera = openCamera;
+openCamera = async function () { if (S.gest && G()) G().pauseGestures(true); return _openCamera(); };
+const _stopCamera = stopCamera;
+stopCamera = function () { _stopCamera(); if (S.gest && G()) G().startGestures(); };
+if (new URLSearchParams(location.search).get('gestures') === '1') window.addEventListener('load', () => setTimeout(() => setGestures(true), 800));

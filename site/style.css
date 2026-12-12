@@ -52,3 +52,11 @@ button:focus-visible{outline:3px solid var(--cold2);outline-offset:2px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .3s;max-width:90vw}
 #toast.show{opacity:1}
 footer{color:var(--ink2);font-size:12px;text-align:center;padding:14px}footer a{color:var(--cold2)}
+
+.row.tight{margin:0;gap:4px}
+.gbox{position:fixed;right:12px;bottom:12px;width:200px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:box-shadow .2s}
+.gbox.fired{box-shadow:0 0 0 3px var(--ok),0 8px 30px rgba(0,0,0,.4)}
+.gview{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#000;transform:scaleX(-1)}
+.gview video,.gview canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gring{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p,0)*360deg),rgba(255,255,255,.15) 0)}
+.glabel{font-weight:600;font-size:13px;margin-top:6px;min-height:18px}.glegend{color:var(--ink2);font-size:11px;margin-top:2px}
