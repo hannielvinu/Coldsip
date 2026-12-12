@@ -60,3 +60,5 @@ footer{color:var(--ink2);font-size:12px;text-align:center;padding:14px}footer a{
 .gview video,.gview canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gring{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p,0)*360deg),rgba(255,255,255,.15) 0)}
 .glabel{font-weight:600;font-size:13px;margin-top:6px;min-height:18px}.glegend{color:var(--ink2);font-size:11px;margin-top:2px}
+
+.linkbar{background:#3a2a10;color:#ffd9a8;text-align:center;padding:8px;font-weight:600;font-size:14px}.linkbar.ok{background:#0f3b2c;color:#b9f3d8}

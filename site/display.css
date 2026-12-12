@@ -1,0 +1,20 @@
+body.display main{display:none}
+.dtop{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.dtop .brand{font-size:24px}.tag{color:var(--ink2);font-family:Poppins;font-size:18px}
+.joinbox{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:10px 14px}
+.code{font-family:Poppins;font-weight:800;font-size:34px;letter-spacing:.12em;color:var(--cold2)}.jl{color:var(--ink2);font-size:12px}
+.qr{background:#fff;padding:6px;border-radius:8px;width:118px;height:118px}.qr img,.qr svg{width:100%;height:100%}
+.dgrid{display:grid;grid-template-columns:1.15fr 1.35fr 0.9fr;grid-template-rows:auto auto;gap:14px;padding:14px 22px}
+@media(max-width:1100px){.dgrid{grid-template-columns:1fr}}
+.panel{background:#0a2140;border:1px solid var(--line);border-radius:16px;padding:14px}
+.panel h3{font-family:Poppins;margin:0 0 10px;font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.src{font:600 11px Inter;background:var(--card);border-radius:999px;padding:3px 10px;color:var(--ink2)}.src.live{background:#0f3b2c;color:#b9f3d8}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--ink2);font-weight:600;font-size:12px;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid #12325a;font-variant-numeric:tabular-nums}td b.bad{color:var(--bad)}td b.good{color:var(--cold2)}
+.ok{color:var(--ok);font-weight:700}
+.stage .rooms{grid-template-columns:1fr 1fr}
+.live{grid-row:span 1}.feed{grid-column:1/-1}
+#feed{margin:0;padding-left:22px;max-height:150px;overflow:auto;columns:2;column-gap:28px;font-size:14px;color:var(--ink2)}#feed li{margin:3px 0;break-inside:avoid}#feed li b{color:var(--ink)}
+.card{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;border-left:3px solid var(--cold2)}
+.card .who{font-weight:700}.card .what{color:var(--ink2);font-size:13px}.card .num{font-family:Poppins;font-size:20px}
+.total{background:#0f3b2c;border-radius:12px;padding:12px;color:#b9f3d8;font-weight:600}
