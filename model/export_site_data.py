@@ -15,6 +15,7 @@ def setp(room, people):
     else:
         M.PARAMS.update(Q_int_sens=60.0 + 70.0 * people, Q_int_lat=45.0 * people)
     M.PARAMS["P_aux"] = M.size_exchangers()["P_aux_W"]
+    if M.DESICCANT == "CaCl2": M.PARAMS["xi_cap"] = 0.35   # food-grade default, 35 wt% guard
 index = {}
 for f in sorted(glob.glob(os.path.join(HERE, "..", "weather", "*.epw"))):
     city = os.path.basename(f).split("_")[2].split(".")[0].split("-")[0].replace("New", "Delhi")
