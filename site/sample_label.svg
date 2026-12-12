@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" font-family="Arial, Helvetica, sans-serif">
+  <rect width="640" height="480" fill="#f4f4f2"/>
+  <rect x="40" y="40" width="560" height="400" fill="#ffffff" stroke="#222" stroke-width="3"/>
+  <text x="320" y="88" text-anchor="middle" font-size="26" font-weight="bold" fill="#111">SPLIT AIR CONDITIONER</text>
+  <text x="320" y="116" text-anchor="middle" font-size="16" fill="#555">SAMPLE LABEL - for demonstration</text>
+  <line x1="60" y1="132" x2="580" y2="132" stroke="#222" stroke-width="2"/>
+  <g font-size="22" fill="#111">
+    <text x="70" y="172">Model: DEMO-185IU</text>
+    <text x="70" y="210">Cooling Capacity: 5.2 kW (1.5 TR)</text>
+    <text x="70" y="248">Refrigerant: R32  Charge: 1.05 kg</text>
+    <text x="70" y="286">Energy Rating: 5 Star</text>
+    <text x="70" y="324">Rated Voltage: 230 V ~ 50 Hz</text>
+    <text x="70" y="362">Rated Input: 1450 W</text>
+    <text x="70" y="400">Indoor Unit</text>
+  </g>
+</svg>
